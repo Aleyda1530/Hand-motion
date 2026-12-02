@@ -1,0 +1,170 @@
+/* Control de cámara y comunicación de fotogramas con el backend. */
+window.HandMotionJuego = (() => {
+  const video = document.getElementById("videoCamara");
+  const canvas = document.getElementById("canvasCamara");
+  const contexto = canvas.getContext("2d");
+  const marco = document.getElementById("marcoCamara");
+  const estadoCamara = document.getElementById("estadoCamara");
+  const mensaje = document.getElementById("mensajeEstado");
+  const activar = document.getElementById("activarCamara");
+  const finalizar = document.getElementById("finalizarEjercicio");
+  let flujo = null;
+  let temporizador = null;
+  let ejercicioActual = null;
+  let procesando = false;
+  let repeticiones = 0;
+  let intentos = 0;
+  let puntos = 0;
+  let inicioSesion = 0;
+  const objetivo = 5;
+  const alias = "Invitado";
+
+  async function iniciar(ejercicio) {
+    detenerCamara();
+    ejercicioActual = ejercicio;
+    repeticiones = intentos = puntos = 0;
+    inicioSesion = Date.now();
+    actualizarMarcador();
+    try {
+      await fetch(`/api/ejercicios/${ejercicio.id}/reiniciar`, { method: "POST" });
+    } catch (error) {
+      console.warn("No se pudo reiniciar el módulo del ejercicio:", error);
+    }
+    mensaje.textContent = "Activa la cámara para comenzar.";
+    finalizar.disabled = true;
+    document.getElementById("tituloJuego").textContent = ejercicio.nombre;
+    document.getElementById("nombreInstruccion").textContent = ejercicio.nombre;
+    document.getElementById("descripcionEjercicio").textContent = ejercicio.descripcion;
+    document.getElementById("nivelEjercicio").textContent = ejercicio.nivel.toUpperCase();
+    document.getElementById("pasoMovimiento").textContent = ejercicio.id === "gesto01"
+      ? "Cierra la mano y luego abre la palma, sin apretar."
+      : "Acerca el pulgar al índice y vuelve a separarlos suavemente.";
+    activar.onclick = iniciarCamara;
+  }
+
+  async function iniciarCamara() {
+    if (!ejercicioActual || !ejercicioActual.disponible) return;
+    try {
+      flujo = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" }, audio: false });
+      video.srcObject = flujo;
+      await video.play();
+      marco.classList.add("en-vivo");
+      estadoCamara.classList.add("activa");
+      estadoCamara.innerHTML = "<i></i> CÁMARA ACTIVA";
+      mensaje.textContent = "Coloca la mano en el centro del recuadro.";
+      finalizar.disabled = false;
+      activar.disabled = true;
+      temporizador = window.setInterval(enviarFotograma, 180);
+    } catch (error) {
+      mensaje.textContent = "No se pudo acceder a la cámara. Revisa el permiso del navegador y comprueba que ninguna otra aplicación la esté usando.";
+      console.error("Error al iniciar la cámara:", error);
+    }
+  }
+
+  async function enviarFotograma() {
+    if (procesando || video.readyState < 2 || !ejercicioActual) return;
+    procesando = true;
+    try {
+      const ancho = video.videoWidth;
+      const alto = video.videoHeight;
+      if (!ancho || !alto) return;
+      canvas.width = ancho;
+      canvas.height = alto;
+      contexto.drawImage(video, 0, 0, ancho, alto);
+      const imagen = canvas.toDataURL("image/jpeg", 0.62);
+      const respuesta = await fetch("/api/detectar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ejercicio_id: ejercicioActual.id, imagen }),
+      });
+      if (!respuesta.ok) throw new Error("El servidor no pudo procesar el fotograma.");
+      const datos = await respuesta.json();
+      mostrarResultado(datos);
+    } catch (error) {
+      mensaje.textContent = "No se pudo procesar la imagen. Comprueba que el servidor siga activo.";
+      console.error(error);
+    } finally {
+      procesando = false;
+    }
+  }
+
+  function mostrarResultado(datos) {
+    if (!datos.mano_detectada) {
+      mensaje.textContent = datos.resultado.mensaje;
+      borrarDibujo();
+      return;
+    }
+
+    dibujarLandmarks(datos.landmarks || []);
+    const resultado = datos.resultado;
+    mensaje.textContent = resultado.mensaje;
+    if (resultado.repeticion_completada) {
+      repeticiones += 1;
+      intentos += 1;
+      puntos += 10;
+      actualizarMarcador();
+      window.HandMotionAudio?.acierto();
+    }
+  }
+
+  function dibujarLandmarks(puntosMano) {
+    contexto.clearRect(0, 0, canvas.width, canvas.height);
+    if (puntosMano.length !== 21) return;
+    const conexiones = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+    contexto.lineWidth = Math.max(2, canvas.width / 300);
+    contexto.strokeStyle = "rgba(85,217,208,.78)";
+    conexiones.forEach(([a,b]) => {
+      contexto.beginPath();
+      contexto.moveTo(puntosMano[a][0] * canvas.width, puntosMano[a][1] * canvas.height);
+      contexto.lineTo(puntosMano[b][0] * canvas.width, puntosMano[b][1] * canvas.height);
+      contexto.stroke();
+    });
+    puntosMano.forEach((punto) => {
+      contexto.beginPath();
+      contexto.arc(punto[0] * canvas.width, punto[1] * canvas.height, Math.max(3, canvas.width / 150), 0, Math.PI * 2);
+      contexto.fillStyle = "#9bf2db";
+      contexto.fill();
+    });
+  }
+
+  function borrarDibujo() { contexto.clearRect(0, 0, canvas.width, canvas.height); }
+
+  function actualizarMarcador() {
+    document.getElementById("repeticionesJuego").innerHTML = `${repeticiones} <small>/ ${objetivo}</small>`;
+    document.getElementById("barraRepeticiones").style.width = `${Math.min(100, repeticiones / objetivo * 100)}%`;
+  }
+
+  async function terminar() {
+    if (!ejercicioActual) return;
+    detenerCamara();
+    finalizar.disabled = true;
+    try {
+      await fetch("/api/sesiones", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ alias, ejercicio_id: ejercicioActual.id, repeticiones, intentos, puntos, duracion_segundos: 0 }),
+      });
+      mensaje.textContent = "Práctica finalizada. Tu sesión se guardó en el historial local.";
+      await window.HandMotionProgreso.actualizar();
+    } catch (error) {
+      mensaje.textContent = "La práctica terminó, pero no se pudo guardar el historial.";
+      console.error(error);
+    }
+  }
+
+  function detenerCamara() {
+    if (temporizador) window.clearInterval(temporizador);
+    temporizador = null;
+    if (flujo) flujo.getTracks().forEach((pista) => pista.stop());
+    flujo = null;
+    video.srcObject = null;
+    marco.classList.remove("en-vivo");
+    estadoCamara.classList.remove("activa");
+    estadoCamara.innerHTML = "<i></i> CÁMARA INACTIVA";
+    activar.disabled = false;
+    borrarDibujo();
+  }
+
+  finalizar.addEventListener("click", terminar);
+  return { iniciar, detenerCamara };
+})();
