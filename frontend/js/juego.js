@@ -20,11 +20,13 @@ window.HandMotionJuego = (() => {
   const alias = "Invitado";
 
   // Instrucción del paso 02 de la guía para cada ejercicio.
-  const pasosMovimiento = {
+    const pasosMovimiento = {
     gesto01: "Cierra la mano y luego abre la palma, sin apretar.",
-    gesto02: "Acerca el pulgar hacia la base del índice, sepáralo lateralmente y vuelve a acercarlo.",
+    gesto02: "Acerca el pulgar al índice y vuelve a separarlos suavemente.",
     gesto05: "Separa el pulgar y el índice, junta sus puntas formando una pinza y vuelve a separarlas.",
     gesto06: "Estira los dedos, dóblalos lentamente sin cerrar el puño con fuerza y vuelve a estirarlos.",
+    gesto07: "Mantén el antebrazo estable y alterna flexión y extensión de la muñeca.",
+    gesto08: "Cierra los dedos como si agarraras un objeto y luego abre la mano.",
   };
 
   async function iniciar(ejercicio) {
@@ -44,7 +46,8 @@ window.HandMotionJuego = (() => {
     document.getElementById("nombreInstruccion").textContent = ejercicio.nombre;
     document.getElementById("descripcionEjercicio").textContent = ejercicio.descripcion;
     document.getElementById("nivelEjercicio").textContent = ejercicio.nivel.toUpperCase();
-    document.getElementById("pasoMovimiento").textContent = pasosMovimiento[ejercicio.id] || ejercicio.descripcion;
+    document.getElementById("pasoMovimiento").textContent = pasosMovimiento[ejercicio.id]
+      || "Sigue la indicación y realiza el movimiento suavemente.";
     activar.onclick = iniciarCamara;
   }
 
