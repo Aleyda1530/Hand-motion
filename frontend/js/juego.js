@@ -19,6 +19,14 @@ window.HandMotionJuego = (() => {
   const objetivo = 5;
   const alias = "Invitado";
 
+  // Instrucción del paso 02 de la guía para cada ejercicio.
+  const pasosMovimiento = {
+    gesto01: "Cierra la mano y luego abre la palma, sin apretar.",
+    gesto02: "Acerca el pulgar hacia la base del índice, sepáralo lateralmente y vuelve a acercarlo.",
+    gesto05: "Separa el pulgar y el índice, junta sus puntas formando una pinza y vuelve a separarlas.",
+    gesto06: "Estira los dedos, dóblalos lentamente sin cerrar el puño con fuerza y vuelve a estirarlos.",
+  };
+
   async function iniciar(ejercicio) {
     detenerCamara();
     ejercicioActual = ejercicio;
@@ -36,16 +44,24 @@ window.HandMotionJuego = (() => {
     document.getElementById("nombreInstruccion").textContent = ejercicio.nombre;
     document.getElementById("descripcionEjercicio").textContent = ejercicio.descripcion;
     document.getElementById("nivelEjercicio").textContent = ejercicio.nivel.toUpperCase();
-    document.getElementById("pasoMovimiento").textContent = ejercicio.id === "gesto01"
-    ? "Cierra la mano y luego abre la palma, sin apretar."
-    : ejercicio.id === "gesto02"
-      ? "Acerca el pulgar hacia la base del índice, sepáralo lateralmente y vuelve a acercarlo."
-      : ejercicio.descripcion;
+    document.getElementById("pasoMovimiento").textContent = pasosMovimiento[ejercicio.id] || ejercicio.descripcion;
     activar.onclick = iniciarCamara;
   }
 
   async function iniciarCamara() {
     if (!ejercicioActual || !ejercicioActual.disponible) return;
+
+    // Si se vuelve a activar la cámara después de terminar, empezar de cero.
+    if (repeticiones > 0) {
+      repeticiones = intentos = puntos = 0;
+      actualizarMarcador();
+      try {
+        await fetch(`/api/ejercicios/${ejercicioActual.id}/reiniciar`, { method: "POST" });
+      } catch (error) {
+        console.warn("No se pudo reiniciar el módulo del ejercicio:", error);
+      }
+    }
+
     try {
       flujo = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" }, audio: false });
       video.srcObject = flujo;
@@ -56,6 +72,7 @@ window.HandMotionJuego = (() => {
       mensaje.textContent = "Coloca la mano en el centro del recuadro.";
       finalizar.disabled = false;
       activar.disabled = true;
+      inicioSesion = Date.now();
       temporizador = window.setInterval(enviarFotograma, 180);
     } catch (error) {
       mensaje.textContent = "No se pudo acceder a la cámara. Revisa el permiso del navegador y comprueba que ninguna otra aplicación la esté usando.";
@@ -91,6 +108,9 @@ window.HandMotionJuego = (() => {
   }
 
   function mostrarResultado(datos) {
+    // Si la práctica ya terminó, ignorar respuestas que llegaron tarde.
+    if (!temporizador) return;
+
     if (!datos.mano_detectada) {
       mensaje.textContent = datos.resultado.mensaje;
       borrarDibujo();
@@ -106,6 +126,9 @@ window.HandMotionJuego = (() => {
       puntos += 10;
       actualizarMarcador();
       window.HandMotionAudio?.acierto();
+
+      // Al llegar a la meta, la práctica termina sola.
+      if (repeticiones >= objetivo) terminar(true);
     }
   }
 
@@ -136,17 +159,20 @@ window.HandMotionJuego = (() => {
     document.getElementById("barraRepeticiones").style.width = `${Math.min(100, repeticiones / objetivo * 100)}%`;
   }
 
-  async function terminar() {
+  async function terminar(metaCumplida = false) {
     if (!ejercicioActual) return;
+    const duracionSegundos = inicioSesion ? Math.round((Date.now() - inicioSesion) / 1000) : 0;
     detenerCamara();
     finalizar.disabled = true;
     try {
       await fetch("/api/sesiones", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ alias, ejercicio_id: ejercicioActual.id, repeticiones, intentos, puntos, duracion_segundos: 0 }),
+        body: JSON.stringify({ alias, ejercicio_id: ejercicioActual.id, repeticiones, intentos, puntos, duracion_segundos: duracionSegundos }),
       });
-      mensaje.textContent = "Práctica finalizada. Tu sesión se guardó en el historial local.";
+      mensaje.textContent = metaCumplida
+        ? `¡Meta cumplida! Completaste ${objetivo} repeticiones en ${duracionSegundos} s. Tu sesión se guardó en el historial.`
+        : "Práctica finalizada. Tu sesión se guardó en el historial local.";
       await window.HandMotionProgreso.actualizar();
     } catch (error) {
       mensaje.textContent = "La práctica terminó, pero no se pudo guardar el historial.";
@@ -167,6 +193,6 @@ window.HandMotionJuego = (() => {
     borrarDibujo();
   }
 
-  finalizar.addEventListener("click", terminar);
+  finalizar.addEventListener("click", () => terminar(false));
   return { iniciar, detenerCamara };
 })();
