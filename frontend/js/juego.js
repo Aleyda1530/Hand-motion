@@ -40,7 +40,11 @@ window.HandMotionJuego = (() => {
     ? "Cierra la mano y luego abre la palma, sin apretar."
     : ejercicio.id === "gesto02"
       ? "Acerca el pulgar hacia la base del índice, sepáralo lateralmente y vuelve a acercarlo."
-      : ejercicio.descripcion;
+      : ejercicio.id === "gesto03"
+        ? "Cierra la mano, extiende un solo dedo (el que prefieras), mantenlo un momento y vuelve a cerrar."
+        : ejercicio.id === "gesto04"
+          ? "Con los dedos estirados y juntos, sepáralos entre sí y vuelve a juntarlos."
+          : ejercicio.descripcion;
     activar.onclick = iniciarCamara;
   }
 
