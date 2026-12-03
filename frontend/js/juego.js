@@ -36,9 +36,14 @@ window.HandMotionJuego = (() => {
     document.getElementById("nombreInstruccion").textContent = ejercicio.nombre;
     document.getElementById("descripcionEjercicio").textContent = ejercicio.descripcion;
     document.getElementById("nivelEjercicio").textContent = ejercicio.nivel.toUpperCase();
-    document.getElementById("pasoMovimiento").textContent = ejercicio.id === "gesto01"
-      ? "Cierra la mano y luego abre la palma, sin apretar."
-      : "Acerca el pulgar al índice y vuelve a separarlos suavemente.";
+    const instrucciones = {
+      gesto01: "Cierra la mano y luego abre la palma, sin apretar.",
+      gesto02: "Acerca el pulgar al índice y vuelve a separarlos suavemente.",
+      gesto07: "Mantén el antebrazo estable y alterna flexión y extensión de la muñeca.",
+      gesto08: "Cierra los dedos como si agarraras un objeto y luego abre la mano.",
+    };
+    document.getElementById("pasoMovimiento").textContent = instrucciones[ejercicio.id]
+      || "Sigue la indicación y realiza el movimiento suavemente.";
     activar.onclick = iniciarCamara;
   }
 
