@@ -38,7 +38,7 @@ inicializar_bd()
 
 EJERCICIOS = [
     {"id": "gesto01", "numero": "01", "nombre": "Abrir y cerrar la mano", "descripcion": "Alterna suavemente entre abrir la palma y cerrar la mano.", "nivel": "Básico", "disponible": True, "duracion": "2–3 min"},
-    {"id": "gesto02", "numero": "02", "nombre": "Oposición del pulgar", "descripcion": "Acerca la punta del pulgar a la punta del índice.", "nivel": "Básico", "disponible": True, "duracion": "2–3 min"},
+    {"id": "gesto02", "numero": "02", "nombre": "Abducción y aducción del pulgar", "descripcion": "Separa lateralmente el pulgar de la palma y vuelve a acercarlo.", "nivel": "Básico", "disponible": True, "duracion": "2–3 min"},
     {"id": "gesto03", "numero": "03", "nombre": "Extensión individual de dedos", "descripcion": "Extiende un dedo a la vez manteniendo los demás relajados.", "nivel": "Intermedio", "disponible": False, "duracion": "En preparación"},
     {"id": "gesto04", "numero": "04", "nombre": "Separación y unión de dedos", "descripcion": "Separa los dedos y vuelve a juntarlos de forma controlada.", "nivel": "Intermedio", "disponible": False, "duracion": "En preparación"},
     {"id": "gesto05", "numero": "05", "nombre": "Pinza pulgar–índice", "descripcion": "Junta las puntas del pulgar y del índice formando una pinza.", "nivel": "Intermedio", "disponible": False, "duracion": "En preparación"},
