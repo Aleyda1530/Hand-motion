@@ -23,6 +23,8 @@ window.HandMotionJuego = (() => {
     const pasosMovimiento = {
     gesto01: "Cierra la mano y luego abre la palma, sin apretar.",
     gesto02: "Acerca el pulgar al índice y vuelve a separarlos suavemente.",
+    gesto03: "Cierra la mano, extiende un solo dedo (el que prefieras), mantenlo un momento y vuelve a cerrar.",
+    gesto04: "Con los dedos estirados y juntos, sepáralos entre sí y vuelve a juntarlos.",
     gesto05: "Separa el pulgar y el índice, junta sus puntas formando una pinza y vuelve a separarlas.",
     gesto06: "Estira los dedos, dóblalos lentamente sin cerrar el puño con fuerza y vuelve a estirarlos.",
     gesto07: "Mantén el antebrazo estable y alterna flexión y extensión de la muñeca.",
@@ -46,20 +48,8 @@ window.HandMotionJuego = (() => {
     document.getElementById("nombreInstruccion").textContent = ejercicio.nombre;
     document.getElementById("descripcionEjercicio").textContent = ejercicio.descripcion;
     document.getElementById("nivelEjercicio").textContent = ejercicio.nivel.toUpperCase();
-<<<<<<< HEAD
-    document.getElementById("pasoMovimiento").textContent = ejercicio.id === "gesto01"
-    ? "Cierra la mano y luego abre la palma, sin apretar."
-    : ejercicio.id === "gesto02"
-      ? "Acerca el pulgar hacia la base del índice, sepáralo lateralmente y vuelve a acercarlo."
-      : ejercicio.id === "gesto03"
-        ? "Cierra la mano, extiende un solo dedo (el que prefieras), mantenlo un momento y vuelve a cerrar."
-        : ejercicio.id === "gesto04"
-          ? "Con los dedos estirados y juntos, sepáralos entre sí y vuelve a juntarlos."
-          : ejercicio.descripcion;
-=======
     document.getElementById("pasoMovimiento").textContent = pasosMovimiento[ejercicio.id]
       || "Sigue la indicación y realiza el movimiento suavemente.";
->>>>>>> origin/main
     activar.onclick = iniciarCamara;
   }
 
