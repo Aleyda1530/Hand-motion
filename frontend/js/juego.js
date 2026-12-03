@@ -37,8 +37,10 @@ window.HandMotionJuego = (() => {
     document.getElementById("descripcionEjercicio").textContent = ejercicio.descripcion;
     document.getElementById("nivelEjercicio").textContent = ejercicio.nivel.toUpperCase();
     document.getElementById("pasoMovimiento").textContent = ejercicio.id === "gesto01"
-      ? "Cierra la mano y luego abre la palma, sin apretar."
-      : "Acerca el pulgar al índice y vuelve a separarlos suavemente.";
+    ? "Cierra la mano y luego abre la palma, sin apretar."
+    : ejercicio.id === "gesto02"
+      ? "Acerca el pulgar hacia la base del índice, sepáralo lateralmente y vuelve a acercarlo."
+      : ejercicio.descripcion;
     activar.onclick = iniciarCamara;
   }
 

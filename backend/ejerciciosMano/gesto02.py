@@ -1,4 +1,5 @@
-"""Gesto 02: oposición del pulgar con la punta del índice."""
+
+"""Gesto 02: abducción y aducción lateral del pulgar."""
 
 from backend.ejerciciosMano.base_ejercicio import EjercicioBase, ResultadoEjercicio
 from backend.vision.angles import distancia
@@ -6,38 +7,104 @@ from backend.vision.angles import distancia
 
 class Gesto02(EjercicioBase):
     identificador = "gesto02"
-    nombre = "Oposición del pulgar"
+    nombre = "Abducción y aducción del pulgar"
+
+    # Umbrales iniciales de separación relativa respecto al ancho de la palma.
+    UMBRAL_ABDUCCION = 0.80
+    UMBRAL_RETORNO = 0.60
 
     def __init__(self):
-        self.contacto_anterior = False
+        self.fase = "buscar_posicion_inicial"
         self.repeticiones = 0
 
     def reiniciar(self):
-        self.contacto_anterior = False
+        self.fase = "buscar_posicion_inicial"
         self.repeticiones = 0
 
     def evaluar(self, landmarks, calibracion=None, config=None):
+        # Comprobar que se hayan detectado los 21 puntos de la mano.
         if not landmarks or len(landmarks) != 21:
-            return ResultadoEjercicio(mensaje="No se reconocen todos los puntos de la mano.", repeticiones=self.repeticiones)
+            self.fase = "buscar_posicion_inicial"
+            return ResultadoEjercicio(
+                estado="NOT_DETECTED",
+                mensaje="No se reconocen todos los puntos de la mano.",
+                repeticiones=self.repeticiones
+            )
 
-        # Se normaliza la separación pulgar–índice usando el ancho de la palma.
+        # Normalizar la separación del pulgar usando el ancho de la palma.
         ancho_palma = distancia(landmarks[5], landmarks[17])
+
         if ancho_palma <= 1e-6:
-            return ResultadoEjercicio(mensaje="Ajusta la posición de la mano.", repeticiones=self.repeticiones)
+            self.fase = "buscar_posicion_inicial"
+            return ResultadoEjercicio(
+                estado="NOT_DETECTED",
+                mensaje="Ajusta la posición de la mano frente a la cámara.",
+                repeticiones=self.repeticiones
+            )
 
-        separacion = distancia(landmarks[4], landmarks[8]) / ancho_palma
-        limite = float((config or {}).get("limite_contacto", 0.35))
-        hay_contacto = separacion <= limite
-        repeticion = hay_contacto and not self.contacto_anterior
-        if repeticion:
-            self.repeticiones += 1
+        separacion = distancia(landmarks[4], landmarks[5]) / ancho_palma
 
-        self.contacto_anterior = hay_contacto
-        if hay_contacto:
-            estado = "SUCCESS" if repeticion else "HOLD"
-            mensaje = "¡Buen contacto! Separa suavemente y repite." if repeticion else "Mantén el contacto sin apretar."
-        else:
-            estado = "IN_PROGRESS"
-            mensaje = "Acerca la punta del pulgar a la del índice."
+        # Permitir modificar los umbrales sin cambiar la lógica del ejercicio.
+        ajustes = config or {}
 
-        return ResultadoEjercicio(estado, mensaje, repeticion, self.repeticiones, round(separacion, 3))
+        try:
+            umbral_abduccion = float(
+                ajustes.get("umbral_abduccion", self.UMBRAL_ABDUCCION)
+            )
+            umbral_retorno = float(
+                ajustes.get("umbral_retorno", self.UMBRAL_RETORNO)
+            )
+        except (TypeError, ValueError):
+            return ResultadoEjercicio(
+                estado="INCORRECT",
+                mensaje="Los parámetros del ejercicio no son válidos.",
+                repeticiones=self.repeticiones,
+                metrica=round(separacion, 3)
+            )
+
+        if not 0 <= umbral_retorno < umbral_abduccion:
+            return ResultadoEjercicio(
+                estado="INCORRECT",
+                mensaje="Revisa los umbrales de movimiento configurados.",
+                repeticiones=self.repeticiones,
+                metrica=round(separacion, 3)
+            )
+
+        repeticion = False
+        estado = "IN_PROGRESS"
+
+        # Fase 1: encontrar la posición inicial del pulgar.
+        if self.fase == "buscar_posicion_inicial":
+            if separacion <= umbral_retorno:
+                self.fase = "esperando_abduccion"
+                mensaje = "Posición inicial detectada. Separa lateralmente el pulgar."
+            else:
+                mensaje = "Acerca el pulgar hacia la base del índice para iniciar."
+
+        # Fase 2: detectar la separación lateral del pulgar.
+        elif self.fase == "esperando_abduccion":
+            if separacion >= umbral_abduccion:
+                self.fase = "esperando_retorno"
+                mensaje = "¡Bien! Ahora acerca suavemente el pulgar a su posición inicial."
+            else:
+                mensaje = "Separa lateralmente el pulgar de la palma."
+
+        # Fase 3: detectar el regreso a la posición inicial.
+        elif self.fase == "esperando_retorno":
+            if separacion <= umbral_retorno:
+                self.repeticiones += 1
+                repeticion = True
+                self.fase = "esperando_abduccion"
+                estado = "SUCCESS"
+                mensaje = "¡Repetición completada! Vuelve a separar el pulgar."
+            else:
+                mensaje = "Regresa suavemente el pulgar hacia la palma."
+
+        return ResultadoEjercicio(
+            estado=estado,
+            mensaje=mensaje,
+            repeticion_completada=repeticion,
+            repeticiones=self.repeticiones,
+            metrica=round(separacion, 3)
+        )
+
