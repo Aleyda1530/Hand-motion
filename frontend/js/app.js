@@ -10,12 +10,21 @@
   const ejercicios = [
     { id: "gesto01", numero: "01", nombre: "Abrir y cerrar la mano", descripcion: "Alterna entre abrir la palma y cerrar la mano.", nivel: "Básico", disponible: true, simbolo: "✋" },
     { id: "gesto02", numero: "02", nombre: "Abducción y aducción del pulgar", descripcion: "Separa lateralmente el pulgar de la palma y vuelve a acercarlo.", nivel: "Básico", disponible: true, simbolo: "↔" },
+<<<<<<< HEAD
     { id: "gesto03", numero: "03", nombre: "Extensión individual de dedos", descripcion: "Extiende un dedo a la vez.", nivel: "Intermedio", disponible: true, simbolo: "☝" },
     { id: "gesto04", numero: "04", nombre: "Separación y unión de dedos", descripcion: "Separa los dedos y vuelve a juntarlos.", nivel: "Intermedio", disponible: true, simbolo: "✣" },
     { id: "gesto05", numero: "05", nombre: "Pinza pulgar–índice", descripcion: "Junta las puntas del pulgar y del índice.", nivel: "Intermedio", disponible: false, simbolo: "◇" },
     { id: "gesto06", numero: "06", nombre: "Flexión y extensión de dedos", descripcion: "Realiza flexiones suaves y controladas.", nivel: "Intermedio", disponible: false, simbolo: "↕" },
     { id: "gesto07", numero: "07", nombre: "Flexión y extensión de muñeca", descripcion: "Inclina la muñeca dentro de un rango cómodo.", nivel: "Avanzado", disponible: false, simbolo: "⌁" },
     { id: "gesto08", numero: "08", nombre: "Agarre y liberación", descripcion: "Simula un agarre suave y relaja la mano.", nivel: "Avanzado", disponible: false, simbolo: "◎" },
+=======
+    { id: "gesto03", numero: "03", nombre: "Extensión individual de dedos", descripcion: "Extiende un dedo a la vez.", nivel: "Intermedio", disponible: false, simbolo: "☝" },
+    { id: "gesto04", numero: "04", nombre: "Separación y unión de dedos", descripcion: "Separa los dedos y vuelve a juntarlos.", nivel: "Intermedio", disponible: false, simbolo: "✣" },
+    { id: "gesto05", numero: "05", nombre: "Pinza pulgar–índice", descripcion: "Junta las puntas del pulgar y del índice.", nivel: "Intermedio", disponible: true, simbolo: "◇" },
+    { id: "gesto06", numero: "06", nombre: "Flexión y extensión de dedos", descripcion: "Realiza flexiones suaves y controladas.", nivel: "Intermedio", disponible: true, simbolo: "↕" },
+    { id: "gesto07", numero: "07", nombre: "Flexión y extensión de muñeca", descripcion: "Inclina la muñeca dentro de un rango cómodo.", nivel: "Avanzado", disponible: true, simbolo: "⌁" },
+    { id: "gesto08", numero: "08", nombre: "Agarre y liberación", descripcion: "Simula un agarre suave y relaja la mano.", nivel: "Avanzado", disponible: true, simbolo: "◎" },
+>>>>>>> origin/main
   ];
 
   function crearTarjetas(contenedor) {
