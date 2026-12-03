@@ -115,7 +115,7 @@ Los textos que ve el usuario están en español. Cada módulo debe evitar modifi
 
 | Integrante | Módulos | Ejercicios |
 |---|---|---|
-| Aleyda Quispe | `gesto01.py`, `gesto02.py` | Abrir y cerrar la mano; oposición del pulgar |
+| Aleyda Quispe | `gesto01.py`, `gesto02.py` | Abrir y cerrar la mano; abducción y aducción del pulgar |
 | Camilo Capatinta | `gesto03.py`, `gesto04.py` | Extensión individual; separación y unión de dedos |
 | Karen Alvarez | `gesto05.py`, `gesto06.py` | Pinza pulgar-índice; flexión y extensión de dedos |
 | Johan Vilca | `gesto07.py`, `gesto08.py` | Flexión y extensión de muñeca; agarre y liberación |
