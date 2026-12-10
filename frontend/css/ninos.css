@@ -107,3 +107,50 @@ body { font-size: 18px; }
   from { transform: scale(1);    text-shadow: 0 0 10px rgba(255, 210, 63, .5); }
   to   { transform: scale(1.15); text-shadow: 0 0 24px rgba(255, 210, 63, 1); }
 }
+
+/* ---------- Celebración al lograr una repetición ---------- */
+#marcoCamara .celebracion {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;           /* no bloquea clics */
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+#marcoCamara .celebracion-texto {
+  font: 800 54px Manrope, sans-serif;
+  color: #ffffff;
+  background: rgba(16, 21, 31, .6);
+  padding: 14px 30px;
+  border-radius: 24px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, .5);
+  animation: celebracion-texto 1.6s ease-out forwards;
+}
+#marcoCamara .celebracion.final .celebracion-texto {
+  font-size: 64px;
+  color: #ffd23f;
+  animation-duration: 3s;
+}
+#marcoCamara .confeti {
+  position: absolute;
+  top: -12%;
+  font-size: 34px;
+  animation: confeti-cae 1.6s ease-in forwards;
+}
+#marcoCamara .celebracion.final .confeti {
+  font-size: 42px;
+  animation-duration: 2.8s;
+}
+
+@keyframes celebracion-texto {
+  0%   { transform: scale(.3);  opacity: 0; }
+  20%  { transform: scale(1.15); opacity: 1; }
+  35%  { transform: scale(1); }
+  80%  { opacity: 1; }
+  100% { transform: scale(1.05); opacity: 0; }
+}
+@keyframes confeti-cae {
+  0%   { transform: translateY(0) rotate(0);               opacity: 1; }
+  100% { transform: translateY(560px) rotate(var(--giro)); opacity: 0; }
+}

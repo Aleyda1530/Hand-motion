@@ -138,6 +138,7 @@ window.HandMotionJuego = (() => {
       puntos += 10;
       actualizarMarcador(true);
       window.HandMotionAudio?.acierto();
+      celebrar(repeticiones >= objetivo);
 
       // Al llegar a la meta, la práctica termina sola.
       if (repeticiones >= objetivo) terminar(true);
@@ -179,6 +180,33 @@ window.HandMotionJuego = (() => {
     document.getElementById("barraRepeticiones").style.width = `${Math.min(100, repeticiones / objetivo * 100)}%`;
   }
 
+
+    // Celebración sobre la cámara: mensaje grande y lluvia de confeti.
+  const frasesExito = ["¡Muy bien! 🌟", "¡Genial! 🎉", "¡Eres un crack! 💪", "¡Súper! 🚀", "¡Excelente! 👏"];
+  const piezasConfeti = ["🎉", "⭐", "✨", "🌟", "🎈"];
+
+  function celebrar(final = false) {
+    const capa = document.createElement("div");
+    capa.className = final ? "celebracion final" : "celebracion";
+    const texto = final ? "¡LO LOGRASTE! 🏆" : frasesExito[Math.floor(Math.random() * frasesExito.length)];
+    const cantidad = final ? 28 : 12;
+    let confeti = "";
+    for (let i = 0; i < cantidad; i++) {
+      const pieza = piezasConfeti[i % piezasConfeti.length];
+      const izquierda = Math.random() * 95;
+      const retraso = Math.random() * 0.4;
+      const giro = Math.round(Math.random() * 360);
+      confeti += `<span class="confeti" style="left:${izquierda}%; animation-delay:${retraso}s; --giro:${giro}deg">${pieza}</span>`;
+    }
+    capa.innerHTML = `<div class="celebracion-texto">${texto}</div>${confeti}`;
+    marco.appendChild(capa);
+    setTimeout(() => capa.remove(), final ? 3000 : 1600);
+
+    // Al completar las 5, el sonido de acierto suena 3 veces como una melodía.
+    if (final) {
+      [250, 500].forEach((ms) => setTimeout(() => window.HandMotionAudio?.acierto(), ms));
+    }
+  }
   async function terminar(metaCumplida = false) {
     if (!ejercicioActual) return;
     const duracionSegundos = inicioSesion ? Math.round((Date.now() - inicioSesion) / 1000) : 0;
