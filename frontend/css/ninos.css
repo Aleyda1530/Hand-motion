@@ -1,0 +1,82 @@
+/* ============================================================
+   Hand Motion – Modo para niños (5 años en adelante)
+   Este archivo se carga DESPUÉS de estilos.css y solo cambia
+   tamaños: letras y botones más grandes y fáciles de usar.
+   ============================================================ */
+
+/* ---------- Texto general ---------- */
+body { font-size: 18px; }
+
+/* Menú lateral */
+.menu-enlace { height: 60px; font-size: 20px; font-weight: 700; }
+.menu-icono { font-size: 26px; width: 30px; }
+.menu-etiqueta, .sobre-titulo { font-size: 13px; }
+.ayuda-mini strong { font-size: 17px; }
+.ayuda-mini p { font-size: 15px; }
+
+/* Barra superior */
+.saludo-superior { font-size: 14px; }
+.boton-icono { width: 48px; height: 48px; font-size: 22px; }
+
+/* ---------- Pantalla de inicio ---------- */
+.hero h1 { font-size: clamp(36px, 4.5vw, 56px); }
+.hero-contenido > p { font-size: 20px; max-width: 520px; }
+.seccion-cabecera h2, .historial-cabecera h2 { font-size: 28px; }
+.enlace-simple { font-size: 17px; }
+
+/* ---------- Botones grandes ---------- */
+.boton-principal { font-size: 20px; padding: 18px 26px; border-radius: 16px; }
+.boton-secundario { font-size: 18px; padding: 16px 18px; border-radius: 14px; }
+.boton-volver { font-size: 18px; font-weight: 700; }
+
+/* ---------- Tarjetas de ejercicios ---------- */
+.tarjeta-ejercicio { min-height: 220px; padding: 22px; border-radius: 20px; }
+.rejilla-completa .tarjeta-ejercicio { min-height: 240px; }
+.ejercicio-numero { font-size: 14px; }
+.ejercicio-ilustracion { width: 64px; height: 64px; font-size: 32px; border-radius: 18px; }
+.tarjeta-ejercicio h3 { font-size: 21px; margin-top: 34px; }
+.tarjeta-ejercicio p { font-size: 16px; }
+.chip-nivel, .chip-estado { font-size: 13px; padding: 7px 11px; }
+.flecha-ejercicio { font-size: 24px; }
+
+/* Títulos de cada pantalla */
+.titulo-vista h1 { font-size: 42px; }
+.texto-secundario, .titulo-vista > p { font-size: 18px; }
+
+/* ---------- Pantalla del juego ---------- */
+.panel-camara-cabecera h2 { font-size: 28px; }
+.estado-camara { font-size: 13px; }
+.marcador-camara { font-size: 12px; }
+.mensaje-camara strong { font-size: 24px; }
+.mensaje-camara p { font-size: 18px; }
+.boton-camara { font-size: 22px; padding: 18px 28px; }
+.barra-camara-pie { font-size: 14px; }
+
+/* Guía del movimiento */
+.panel-instrucciones h3 { font-size: 28px; }
+.panel-instrucciones > p { font-size: 18px; }
+.paso span { font-size: 16px; }
+.paso p { font-size: 18px; line-height: 1.5; }
+
+/* Contador y mensajes */
+.marcador-progreso > div:first-child span { font-size: 14px; }
+.marcador-progreso strong { font-size: 30px; }
+.marcador-progreso strong small { font-size: 18px; }
+.barra-progreso { height: 14px; }
+.mensaje-estado { font-size: 20px; font-weight: 700; min-height: 70px; padding: 16px; border-radius: 14px; }
+
+/* ---------- Mi progreso ---------- */
+.estadistica-label { font-size: 13px; }
+.tarjeta-estadistica strong { font-size: 34px; }
+.tarjeta-estadistica small { font-size: 14px; }
+.fila-historial strong { font-size: 17px; }
+.fila-historial small { font-size: 14px; }
+.historial-puntos { font-size: 18px; }
+.historial-vacio { font-size: 17px; }
+
+/* Pie de página */
+.pie-pagina, .version, .hero-pie { font-size: 12px; }
+
+/* Botones: texto y flecha en la misma línea */
+.boton-principal { display: inline-flex; align-items: center; gap: 14px; white-space: nowrap; }
+.boton-principal span { margin-left: 0; }
