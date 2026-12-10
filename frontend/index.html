@@ -6,9 +6,11 @@
   <meta name="theme-color" content="#10151f">
   <meta name="description" content="Hand motion: ejercicios de mano en una experiencia interactiva.">
   <title>Hand motion | Entrena a tu ritmo</title>
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="/static/css/estilos.css">
 </head>
 <body>
@@ -100,8 +102,20 @@
             <div class="barra-camara-pie"><span><i class="punto-verde"></i> Procesamiento local</span><span>Tu video no se almacena</span></div>
           </div>
           <aside class="panel-instrucciones">
-            <div class="sobre-titulo">GUÍA DEL MOVIMIENTO</div>
-            <h3 id="nombreInstruccion">Abrir y cerrar la mano</h3>
+            
+          <div class="sobre-titulo">GUÍA DEL MOVIMIENTO</div>
+
+          <div class="imagen-guia-movimiento">
+            <img id="imagenGuiaMovimiento"
+                src="/static/assets/images/gesto01.png"
+                alt="Ejemplo del movimiento de la mano">
+          </div>
+
+          <h3 id="nombreInstruccion">Abrir y cerrar la mano</h3>
+          <p id="descripcionEjercicio">
+            Alterna suavemente entre abrir la palma y cerrar la mano.
+          </p>
+
             <p id="descripcionEjercicio">Alterna suavemente entre abrir la palma y cerrar la mano.</p>
             <div class="pasos-instruccion"><div class="paso"><span>01</span><p>Coloca la mano frente a la cámara, dentro del área indicada.</p></div><div class="paso"><span>02</span><p id="pasoMovimiento">Sigue la indicación y realiza el movimiento suavemente.</p></div><div class="paso"><span>03</span><p>Descansa cuando lo necesites. No fuerces el movimiento.</p></div></div>
             <div class="marcador-progreso"><div><span>REPETICIONES</span><strong id="repeticionesJuego">0 <small>/ 5</small></strong></div><div class="barra-progreso"><span id="barraRepeticiones"></span></div></div>
@@ -114,6 +128,22 @@
       <section class="vista" id="vistaProgreso">
         <div class="titulo-vista"><div class="sobre-titulo">TU RECORRIDO</div><h1>Mi progreso</h1><p>Consulta las sesiones que has registrado en este dispositivo.</p></div>
         <div class="estadisticas estadisticas-progreso"><article class="tarjeta-estadistica"><div class="estadistica-icono cian">◈</div><div><span class="estadistica-label">SESIONES</span><strong id="sesionesHistorial">0</strong><small>Sesiones guardadas</small></div></article><article class="tarjeta-estadistica"><div class="estadistica-icono morado">✳</div><div><span class="estadistica-label">REPETICIONES</span><strong id="repeticionesHistorial">0</strong><small>En todas tus sesiones</small></div></article><article class="tarjeta-estadistica"><div class="estadistica-icono verde">⌁</div><div><span class="estadistica-label">PUNTOS</span><strong id="puntosHistorial">0</strong><small>Puntos acumulados</small></div></article></div>
+        
+        <div class="progreso-ejercicios">
+          <div class="seccion-cabecera">
+            <div>
+              <div class="sobre-titulo">TUS LOGROS</div>
+              <h2>Mi avance por ejercicio</h2>
+              <p class="texto-secundario">Cada movimiento tiene su propio camino de progreso.</p>
+            </div>
+            <span class="contador-ejercicios">08 <small>MOVIMIENTOS</small></span>
+          </div>
+
+          <div id="listaProgresoEjercicios" class="rejilla-progreso">
+            <div class="historial-vacio">Cargando tu progreso...</div>
+          </div>
+        </div>
+        
         <div class="historial-panel"><div class="historial-cabecera"><div><div class="sobre-titulo">ACTIVIDAD RECIENTE</div><h2>Últimas sesiones</h2></div><span class="chip-local">GUARDADO LOCAL</span></div><div id="listaHistorial" class="lista-historial"><div class="historial-vacio">Todavía no hay sesiones registradas. Completa un ejercicio para comenzar.</div></div></div>
       </section>
 

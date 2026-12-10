@@ -18,20 +18,47 @@
     { id: "gesto08", numero: "08", nombre: "Agarre y liberación", descripcion: "Simula un agarre suave y relaja la mano.", nivel: "Avanzado", disponible: true, simbolo: "◎" },
   ];
 
+  
   function crearTarjetas(contenedor) {
     contenedor.innerHTML = ejercicios.map((ejercicio) => `
-      <article class="tarjeta-ejercicio ${ejercicio.disponible ? "disponible" : ""}" ${ejercicio.disponible ? `data-ejercicio="${ejercicio.id}" tabindex="0" role="button" aria-label="Iniciar ${ejercicio.nombre}"` : "aria-disabled=\"true\""}>
+      <article class="tarjeta-ejercicio ${ejercicio.disponible ? "disponible" : ""}"
+        ${ejercicio.disponible
+          ? `data-ejercicio="${ejercicio.id}" tabindex="0" role="button" aria-label="Iniciar ${ejercicio.nombre}"`
+          : 'aria-disabled="true"'}>
+        
         <span class="ejercicio-numero">HM — ${ejercicio.numero}</span>
-        <span class="ejercicio-ilustracion">${ejercicio.simbolo}</span>
-        <h3>${ejercicio.nombre}</h3><p>${ejercicio.descripcion}</p>
-        <div class="tarjeta-ejercicio-pie"><span class="chip-nivel ${ejercicio.disponible ? "" : "chip-bloqueado"}">${ejercicio.disponible ? ejercicio.nivel : "En preparación"}</span>${ejercicio.disponible ? '<span class="flecha-ejercicio">↗</span>' : '<span class="chip-estado">Próximamente</span>'}</div>
-      </article>`).join("");
+
+        <div class="ejercicio-imagen">
+          <img src="/static/assets/images/${ejercicio.id}.png"
+              alt="Ejemplo del movimiento: ${ejercicio.nombre}">
+        </div>
+
+        <h3>${ejercicio.nombre}</h3>
+        <p>${ejercicio.descripcion}</p>
+
+        <div class="tarjeta-ejercicio-pie">
+          <span class="chip-nivel">${ejercicio.nivel}</span>
+          <span class="flecha-ejercicio">↗</span>
+        </div>
+      </article>
+    `).join("");
+
+    // Detectar clics en las tarjetas disponibles.
     contenedor.querySelectorAll("[data-ejercicio]").forEach((tarjeta) => {
-      const abrir = () => abrirEjercicio(tarjeta.dataset.ejercicio);
-      tarjeta.addEventListener("click", abrir);
-      tarjeta.addEventListener("keydown", (evento) => { if (evento.key === "Enter" || evento.key === " ") { evento.preventDefault(); abrir(); } });
+      tarjeta.addEventListener("click", () => {
+        abrirEjercicio(tarjeta.dataset.ejercicio);
+      });
+
+      // Permitir abrir los ejercicios usando Enter o espacio.
+      tarjeta.addEventListener("keydown", (evento) => {
+        if (evento.key === "Enter" || evento.key === " ") {
+          evento.preventDefault();
+          abrirEjercicio(tarjeta.dataset.ejercicio);
+        }
+      });
     });
   }
+
 
   function cambiarVista(nombre) {
     Object.entries(vistas).forEach(([clave, vista]) => vista.classList.toggle("activa", clave === nombre));

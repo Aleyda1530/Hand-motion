@@ -31,27 +31,43 @@ window.HandMotionJuego = (() => {
     gesto08: "Cierra los dedos como si agarraras un objeto y luego abre la mano.",
   };
 
+  
   async function iniciar(ejercicio) {
-    detenerCamara();
-    ejercicioActual = ejercicio;
-    repeticiones = intentos = puntos = 0;
-    inicioSesion = Date.now();
-    actualizarMarcador();
-    try {
-      await fetch(`/api/ejercicios/${ejercicio.id}/reiniciar`, { method: "POST" });
-    } catch (error) {
-      console.warn("No se pudo reiniciar el módulo del ejercicio:", error);
-    }
-    mensaje.textContent = "Activa la cámara para comenzar.";
-    finalizar.disabled = true;
-    document.getElementById("tituloJuego").textContent = ejercicio.nombre;
-    document.getElementById("nombreInstruccion").textContent = ejercicio.nombre;
-    document.getElementById("descripcionEjercicio").textContent = ejercicio.descripcion;
-    document.getElementById("nivelEjercicio").textContent = ejercicio.nivel.toUpperCase();
-    document.getElementById("pasoMovimiento").textContent = pasosMovimiento[ejercicio.id]
-      || "Sigue la indicación y realiza el movimiento suavemente.";
-    activar.onclick = iniciarCamara;
+      detenerCamara();
+      ejercicioActual = ejercicio;
+      repeticiones = intentos = puntos = 0;
+      inicioSesion = Date.now();
+      actualizarMarcador();
+
+      try {
+        await fetch(`/api/ejercicios/${ejercicio.id}/reiniciar`, { method: "POST" });
+      } catch (error) {
+        console.warn("No se pudo reiniciar el módulo del ejercicio:", error);
+      }
+
+      mensaje.textContent = "Activa la cámara para comenzar.";
+      finalizar.disabled = true;
+
+      document.getElementById("tituloJuego").textContent = ejercicio.nombre;
+      document.getElementById("nombreInstruccion").textContent = ejercicio.nombre;
+      document.getElementById("descripcionEjercicio").textContent = ejercicio.descripcion;
+
+      // Actualizar la imagen de referencia del ejercicio.
+      const imagenGuia = document.getElementById("imagenGuiaMovimiento");
+
+      if (imagenGuia) {
+        imagenGuia.src = `/static/assets/images/${ejercicio.id}.png`;
+        imagenGuia.alt = `Ejemplo del movimiento: ${ejercicio.nombre}`;
+      }
+
+      document.getElementById("nivelEjercicio").textContent = ejercicio.nivel.toUpperCase();
+
+      document.getElementById("pasoMovimiento").textContent = pasosMovimiento[ejercicio.id]
+        || "Sigue la indicación y realiza el movimiento suavemente.";
+
+      activar.onclick = iniciarCamara;
   }
+
 
   async function iniciarCamara() {
     if (!ejercicioActual || !ejercicioActual.disponible) return;
