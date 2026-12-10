@@ -39,21 +39,12 @@ inicializar_bd()
 EJERCICIOS = [
     {"id": "gesto01", "numero": "01", "nombre": "Abrir y cerrar la mano", "descripcion": "Alterna suavemente entre abrir la palma y cerrar la mano.", "nivel": "Básico", "disponible": True, "duracion": "2–3 min"},
     {"id": "gesto02", "numero": "02", "nombre": "Abducción y aducción del pulgar", "descripcion": "Separa lateralmente el pulgar de la palma y vuelve a acercarlo.", "nivel": "Básico", "disponible": True, "duracion": "2–3 min"},
-<<<<<<< HEAD
     {"id": "gesto03", "numero": "03", "nombre": "Extensión individual de dedos", "descripcion": "Extiende un dedo a la vez manteniendo los demás flexionados.", "nivel": "Intermedio", "disponible": True, "duracion": "2–3 min"},
     {"id": "gesto04", "numero": "04", "nombre": "Separación y unión de dedos", "descripcion": "Separa los dedos y vuelve a juntarlos de forma controlada.", "nivel": "Intermedio", "disponible": True, "duracion": "2–3 min"},
-    {"id": "gesto05", "numero": "05", "nombre": "Pinza pulgar–índice", "descripcion": "Junta las puntas del pulgar y del índice formando una pinza.", "nivel": "Intermedio", "disponible": False, "duracion": "En preparación"},
-    {"id": "gesto06", "numero": "06", "nombre": "Flexión y extensión de dedos", "descripcion": "Realiza movimientos controlados de flexión y extensión.", "nivel": "Intermedio", "disponible": False, "duracion": "En preparación"},
-    {"id": "gesto07", "numero": "07", "nombre": "Flexión y extensión de muñeca", "descripcion": "Inclina la muñeca dentro de un rango cómodo.", "nivel": "Avanzado", "disponible": False, "duracion": "En preparación"},
-    {"id": "gesto08", "numero": "08", "nombre": "Agarre y liberación", "descripcion": "Simula un agarre suave y luego relaja la mano.", "nivel": "Avanzado", "disponible": False, "duracion": "En preparación"},
-=======
-    {"id": "gesto03", "numero": "03", "nombre": "Extensión individual de dedos", "descripcion": "Extiende un dedo a la vez manteniendo los demás relajados.", "nivel": "Intermedio", "disponible": False, "duracion": "En preparación"},
-    {"id": "gesto04", "numero": "04", "nombre": "Separación y unión de dedos", "descripcion": "Separa los dedos y vuelve a juntarlos de forma controlada.", "nivel": "Intermedio", "disponible": False, "duracion": "En preparación"},
     {"id": "gesto05", "numero": "05", "nombre": "Pinza pulgar–índice", "descripcion": "Junta las puntas del pulgar y del índice formando una pinza.", "nivel": "Intermedio", "disponible": True, "duracion": "2–3 min"},
     {"id": "gesto06", "numero": "06", "nombre": "Flexión y extensión de dedos", "descripcion": "Realiza movimientos controlados de flexión y extensión.", "nivel": "Intermedio", "disponible": True, "duracion": "2–3 min"},
     {"id": "gesto07", "numero": "07", "nombre": "Flexión y extensión de muñeca", "descripcion": "Inclina la muñeca dentro de un rango cómodo.", "nivel": "Avanzado", "disponible": True, "duracion": "2–3 min"},
     {"id": "gesto08", "numero": "08", "nombre": "Agarre y liberación", "descripcion": "Simula un agarre suave y luego relaja la mano.", "nivel": "Avanzado", "disponible": True, "duracion": "2–3 min"},
->>>>>>> origin/main
 ]
 
 
