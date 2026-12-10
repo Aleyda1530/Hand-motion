@@ -56,7 +56,7 @@ class Gesto06(EjercicioBase):
             self.fase = "buscar_extension"
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="No se reconocen todos los puntos de la mano.",
+                mensaje="¡No veo toda tu mano! Muéstrala completa. ✋",
                 repeticiones=self.repeticiones,
             )
 
@@ -92,20 +92,20 @@ class Gesto06(EjercicioBase):
             if angulo >= umbral_extension:
                 self.fase = "esperando_flexion"
                 self.angulo_minimo = angulo
-                mensaje = "Dedos extendidos. Ahora dóblalos lentamente."
+                mensaje = "¡Listo! Ahora dobla los dedos. 🐛"
             else:
-                mensaje = "Estira los dedos para comenzar."
+                mensaje = "¡Estira bien tus dedos! 🖐️"
 
         elif self.fase == "esperando_flexion":
             self.angulo_minimo = min(self.angulo_minimo, angulo)
             if angulo <= umbral_flexion:
                 self.fase = "esperando_extension"
-                mensaje = "¡Bien! Ahora estira los dedos de nuevo."
+                mensaje = "¡Bien! 👏 Ahora estíralos."
             elif monotonic() < self.mostrar_exito_hasta:
                 # Mantener visible el último logro unos segundos.
                 mensaje = self.mensaje_exito
             else:
-                mensaje = "Dobla un poco más los dedos, sin forzar."
+                mensaje = "¡Dobla un poquito más! 🐛"
 
         elif self.fase == "esperando_extension":
             self.angulo_minimo = min(self.angulo_minimo, angulo)
@@ -114,13 +114,13 @@ class Gesto06(EjercicioBase):
                 repeticion = True
                 estado = "SUCCESS"
                 rango = 180 - self.angulo_minimo
-                mensaje = f"¡Repetición completada! Rango alcanzado: {rango:.0f}°."
+                mensaje = f"¡Muy bien! 🌟 (Rango alcanzado: {rango:.0f}°)"
                 self.mensaje_exito = mensaje
                 self.mostrar_exito_hasta = monotonic() + self.DURACION_MENSAJE
                 self.fase = "esperando_flexion"
                 self.angulo_minimo = angulo
             else:
-                mensaje = "Estira los dedos por completo."
+                mensaje = "¡Estira todos los dedos!"
 
         return ResultadoEjercicio(
             estado=estado,

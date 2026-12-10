@@ -33,7 +33,7 @@ class Gesto05(EjercicioBase):
             self.fase = "buscar_apertura"
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="No se reconocen todos los puntos de la mano.",
+                mensaje="¡No veo toda tu mano! Muéstrala completa. ✋",
                 repeticiones=self.repeticiones,
             )
 
@@ -43,7 +43,7 @@ class Gesto05(EjercicioBase):
             self.fase = "buscar_apertura"
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="Ajusta la posición de la mano frente a la cámara.",
+                mensaje="¡Acerca un poquito tu mano a la cámara!",
                 repeticiones=self.repeticiones,
             )
 
@@ -78,16 +78,16 @@ class Gesto05(EjercicioBase):
         if self.fase == "buscar_apertura":
             if separacion >= umbral_apertura:
                 self.fase = "esperando_pinza"
-                mensaje = "Posición inicial detectada. Junta las puntas del pulgar y del índice."
+                mensaje = "¡Listo! Ahora junta los deditos. 🦀"
             else:
-                mensaje = "Separa el pulgar y el índice para comenzar."
+                mensaje = "¡Abre el pulgar y el índice! ✌️"
 
         elif self.fase == "esperando_pinza":
             if separacion <= umbral_pinza:
                 self.fase = "esperando_apertura"
-                mensaje = "¡Bien, pinza lograda! Ahora separa los dedos."
+                mensaje = "¡Pinza! 👏 Ahora ábrela."
             else:
-                mensaje = "Acerca la punta del pulgar a la punta del índice."
+                mensaje = "¡Junta los deditos! 🦀"
 
         elif self.fase == "esperando_apertura":
             if separacion >= umbral_apertura:
@@ -95,9 +95,9 @@ class Gesto05(EjercicioBase):
                 repeticion = True
                 self.fase = "esperando_pinza"
                 estado = "SUCCESS"
-                mensaje = "¡Repetición completada! Vuelve a hacer la pinza."
+                mensaje = "¡Muy bien! 🌟 ¡Otra vez!"
             else:
-                mensaje = "Separa suavemente el pulgar del índice."
+                mensaje = "¡Ahora abre los deditos!"
 
         return ResultadoEjercicio(
             estado=estado,
