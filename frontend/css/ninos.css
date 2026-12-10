@@ -80,3 +80,30 @@ body { font-size: 18px; }
 /* Botones: texto y flecha en la misma línea */
 .boton-principal { display: inline-flex; align-items: center; gap: 14px; white-space: nowrap; }
 .boton-principal span { margin-left: 0; }
+
+/* ---------- Estrellas en vez de "1 / 5" ---------- */
+.barra-progreso { display: none; }
+.marcador-progreso strong { display: flex; gap: 8px; }
+#repeticionesJuego .estrella {
+  display: inline-block;
+  font-size: 42px;
+  line-height: 1;
+  color: #34404f;                 /* estrella vacía (gris) */
+  transition: color .3s;
+}
+#repeticionesJuego .estrella.llena {
+  color: #ffd23f;                 /* estrella lograda (dorada) */
+  text-shadow: 0 0 14px rgba(255, 210, 63, .7);
+}
+#repeticionesJuego .estrella.nueva { animation: estrella-pop .7s ease-out; }
+#repeticionesJuego.completo .estrella { animation: estrella-brillo 1.2s ease-in-out infinite alternate; }
+
+@keyframes estrella-pop {
+  0%   { transform: scale(.2) rotate(-40deg); }
+  60%  { transform: scale(1.6) rotate(12deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes estrella-brillo {
+  from { transform: scale(1);    text-shadow: 0 0 10px rgba(255, 210, 63, .5); }
+  to   { transform: scale(1.15); text-shadow: 0 0 24px rgba(255, 210, 63, 1); }
+}

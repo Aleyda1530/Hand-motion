@@ -136,7 +136,7 @@ window.HandMotionJuego = (() => {
       repeticiones += 1;
       intentos += 1;
       puntos += 10;
-      actualizarMarcador();
+      actualizarMarcador(true);
       window.HandMotionAudio?.acierto();
 
       // Al llegar a la meta, la práctica termina sola.
@@ -166,8 +166,16 @@ window.HandMotionJuego = (() => {
 
   function borrarDibujo() { contexto.clearRect(0, 0, canvas.width, canvas.height); }
 
-  function actualizarMarcador() {
-    document.getElementById("repeticionesJuego").innerHTML = `${repeticiones} <small>/ ${objetivo}</small>`;
+    // Dibuja una estrella por repetición: llenas las logradas y vacías las que faltan.
+  function actualizarMarcador(nuevaEstrella = false) {
+    const marcador = document.getElementById("repeticionesJuego");
+    marcador.innerHTML = Array.from({ length: objetivo }, (_, i) => {
+      const llena = i < repeticiones ? "llena" : "";
+      const nueva = nuevaEstrella && i === repeticiones - 1 ? "nueva" : "";
+      return `<span class="estrella ${llena} ${nueva}">★</span>`;
+    }).join("");
+    marcador.classList.toggle("completo", repeticiones >= objetivo);
+    marcador.setAttribute("aria-label", `${repeticiones} de ${objetivo} estrellas`);
     document.getElementById("barraRepeticiones").style.width = `${Math.min(100, repeticiones / objetivo * 100)}%`;
   }
 
