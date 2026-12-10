@@ -38,6 +38,39 @@ window.HandMotionJuego = (() => {
     "Avanzado": "DIFÍCIL ⭐⭐⭐",
   };
 
+  // ---------- Voz: el juego lee las instrucciones en voz alta ----------
+  let vozEspanol = null;
+  function elegirVoz() {
+    const voces = window.speechSynthesis.getVoices();
+    vozEspanol = voces.find((v) => v.lang === "es-MX")
+      || voces.find((v) => v.lang.startsWith("es"))
+      || null;
+  }
+  if ("speechSynthesis" in window) {
+    elegirVoz();
+    window.speechSynthesis.onvoiceschanged = elegirVoz;
+  }
+
+  function hablar(texto) {
+    if (!("speechSynthesis" in window)) return;
+    if (window.HandMotionAudio?.estaSilenciado()) return;   // respeta el botón de sonido
+    // Quitar emojis para que la voz no los lea en voz alta.
+    const limpio = texto.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, "").replace(/\s+/g, " ").trim();
+    if (!limpio) return;
+    window.speechSynthesis.cancel();                          // corta la frase anterior
+    const frase = new SpeechSynthesisUtterance(limpio);
+    frase.lang = vozEspanol ? vozEspanol.lang : "es-ES";
+    if (vozEspanol) frase.voice = vozEspanol;
+    frase.rate = 0.9;    // un poco más lento, para niños
+    frase.pitch = 1.2;   // un poco más agudo y alegre
+    window.speechSynthesis.speak(frase);
+  }
+
+  function leerInstruccion() {
+    if (!ejercicioActual) return;
+    hablar(`${ejercicioActual.nombre}. ${pasosMovimiento[ejercicioActual.id] || "¡Imita el movimiento!"}`);
+  }
+
   async function iniciar(ejercicio) {
     detenerCamara();
     ejercicioActual = ejercicio;
@@ -58,6 +91,7 @@ window.HandMotionJuego = (() => {
     document.getElementById("pasoMovimiento").textContent = pasosMovimiento[ejercicio.id]
       || "¡Imita el movimiento!";
     activar.onclick = iniciarCamara;
+    leerInstruccion();
   }
 
   async function iniciarCamara() {
@@ -82,6 +116,7 @@ window.HandMotionJuego = (() => {
       estadoCamara.classList.add("activa");
       estadoCamara.innerHTML = "<i></i> ¡TE ESTOY VIENDO!";
       mensaje.textContent = "¡Pon tu mano en el cuadro! ✋";
+      hablar("¡Pon tu mano en el cuadro!");
       finalizar.disabled = false;
       activar.disabled = true;
       inicioSesion = Date.now();
@@ -167,7 +202,7 @@ window.HandMotionJuego = (() => {
 
   function borrarDibujo() { contexto.clearRect(0, 0, canvas.width, canvas.height); }
 
-    // Dibuja una estrella por repetición: llenas las logradas y vacías las que faltan.
+  // Dibuja una estrella por repetición: llenas las logradas y vacías las que faltan.
   function actualizarMarcador(nuevaEstrella = false) {
     const marcador = document.getElementById("repeticionesJuego");
     marcador.innerHTML = Array.from({ length: objetivo }, (_, i) => {
@@ -180,8 +215,7 @@ window.HandMotionJuego = (() => {
     document.getElementById("barraRepeticiones").style.width = `${Math.min(100, repeticiones / objetivo * 100)}%`;
   }
 
-
-    // Celebración sobre la cámara: mensaje grande y lluvia de confeti.
+  // Celebración sobre la cámara: mensaje grande y lluvia de confeti.
   const frasesExito = ["¡Muy bien! 🌟", "¡Genial! 🎉", "¡Eres un crack! 💪", "¡Súper! 🚀", "¡Excelente! 👏"];
   const piezasConfeti = ["🎉", "⭐", "✨", "🌟", "🎈"];
 
@@ -200,6 +234,7 @@ window.HandMotionJuego = (() => {
     }
     capa.innerHTML = `<div class="celebracion-texto">${texto}</div>${confeti}`;
     marco.appendChild(capa);
+    hablar(final ? "¡Lo lograste! Hiciste cinco de cinco." : texto);
     setTimeout(() => capa.remove(), final ? 3000 : 1600);
 
     // Al completar las 5, el sonido de acierto suena 3 veces como una melodía.
@@ -207,6 +242,7 @@ window.HandMotionJuego = (() => {
       [250, 500].forEach((ms) => setTimeout(() => window.HandMotionAudio?.acierto(), ms));
     }
   }
+
   async function terminar(metaCumplida = false) {
     if (!ejercicioActual) return;
     const duracionSegundos = inicioSesion ? Math.round((Date.now() - inicioSesion) / 1000) : 0;
@@ -242,5 +278,6 @@ window.HandMotionJuego = (() => {
   }
 
   finalizar.addEventListener("click", () => terminar(false));
+  document.getElementById("botonEscuchar").addEventListener("click", leerInstruccion);
   return { iniciar, detenerCamara };
 })();
