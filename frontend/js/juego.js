@@ -20,15 +20,22 @@ window.HandMotionJuego = (() => {
   const alias = "Invitado";
 
   // Instrucción del paso 02 de la guía para cada ejercicio.
-    const pasosMovimiento = {
-    gesto01: "Cierra la mano y luego abre la palma, sin apretar.",
-    gesto02: "Acerca el pulgar al índice y vuelve a separarlos suavemente.",
-    gesto03: "Cierra la mano, extiende un solo dedo (el que prefieras), mantenlo un momento y vuelve a cerrar.",
-    gesto04: "Con los dedos estirados y juntos, sepáralos entre sí y vuelve a juntarlos.",
-    gesto05: "Separa el pulgar y el índice, junta sus puntas formando una pinza y vuelve a separarlas.",
-    gesto06: "Estira los dedos, dóblalos lentamente sin cerrar el puño con fuerza y vuelve a estirarlos.",
-    gesto07: "Mantén el antebrazo estable y alterna flexión y extensión de la muñeca.",
-    gesto08: "Cierra los dedos como si agarraras un objeto y luego abre la mano.",
+  const pasosMovimiento = {
+    gesto01: "¡Abre la mano y haz un puño! ✊",
+    gesto02: "¡Abre tu pulgar como una puerta! 🚪",
+    gesto03: "¡Saca un dedito a la vez! ☝️",
+    gesto04: "¡Abre los dedos como abanico! 🖐️",
+    gesto05: "¡Haz una pinza de cangrejo! 🦀",
+    gesto06: "¡Estira y dobla los dedos! 🐛",
+    gesto07: "¡Mueve tu muñeca arriba y abajo! 🌊",
+    gesto08: "¡Agarra una pelota invisible! ⚽",
+  };
+
+  // Nivel en palabras de niño.
+  const nivelesNinos = {
+    "Básico": "FÁCIL ⭐",
+    "Intermedio": "MEDIO ⭐⭐",
+    "Avanzado": "DIFÍCIL ⭐⭐⭐",
   };
 
   async function iniciar(ejercicio) {
@@ -42,14 +49,14 @@ window.HandMotionJuego = (() => {
     } catch (error) {
       console.warn("No se pudo reiniciar el módulo del ejercicio:", error);
     }
-    mensaje.textContent = "Activa la cámara para comenzar.";
+    mensaje.textContent = "¡Toca el botón verde para empezar!";
     finalizar.disabled = true;
     document.getElementById("tituloJuego").textContent = ejercicio.nombre;
     document.getElementById("nombreInstruccion").textContent = ejercicio.nombre;
     document.getElementById("descripcionEjercicio").textContent = ejercicio.descripcion;
-    document.getElementById("nivelEjercicio").textContent = ejercicio.nivel.toUpperCase();
+    document.getElementById("nivelEjercicio").textContent = nivelesNinos[ejercicio.nivel] || ejercicio.nivel.toUpperCase();
     document.getElementById("pasoMovimiento").textContent = pasosMovimiento[ejercicio.id]
-      || "Sigue la indicación y realiza el movimiento suavemente.";
+      || "¡Imita el movimiento!";
     activar.onclick = iniciarCamara;
   }
 
@@ -73,14 +80,14 @@ window.HandMotionJuego = (() => {
       await video.play();
       marco.classList.add("en-vivo");
       estadoCamara.classList.add("activa");
-      estadoCamara.innerHTML = "<i></i> CÁMARA ACTIVA";
-      mensaje.textContent = "Coloca la mano en el centro del recuadro.";
+      estadoCamara.innerHTML = "<i></i> ¡TE ESTOY VIENDO!";
+      mensaje.textContent = "¡Pon tu mano en el cuadro! ✋";
       finalizar.disabled = false;
       activar.disabled = true;
       inicioSesion = Date.now();
       temporizador = window.setInterval(enviarFotograma, 180);
     } catch (error) {
-      mensaje.textContent = "No se pudo acceder a la cámara. Revisa el permiso del navegador y comprueba que ninguna otra aplicación la esté usando.";
+      mensaje.textContent = "¡Uy! No podemos ver la cámara. Pide ayuda a un adulto. 🙋";
       console.error("Error al iniciar la cámara:", error);
     }
   }
@@ -105,7 +112,7 @@ window.HandMotionJuego = (() => {
       const datos = await respuesta.json();
       mostrarResultado(datos);
     } catch (error) {
-      mensaje.textContent = "No se pudo procesar la imagen. Comprueba que el servidor siga activo.";
+      mensaje.textContent = "¡Uy! Algo falló. Pide ayuda a un adulto. 🙋";
       console.error(error);
     } finally {
       procesando = false;
@@ -117,7 +124,7 @@ window.HandMotionJuego = (() => {
     if (!temporizador) return;
 
     if (!datos.mano_detectada) {
-      mensaje.textContent = datos.resultado.mensaje;
+      mensaje.textContent = "¿Dónde está tu mano? 👀";
       borrarDibujo();
       return;
     }
@@ -176,11 +183,11 @@ window.HandMotionJuego = (() => {
         body: JSON.stringify({ alias, ejercicio_id: ejercicioActual.id, repeticiones, intentos, puntos, duracion_segundos: duracionSegundos }),
       });
       mensaje.textContent = metaCumplida
-        ? `¡Meta cumplida! Completaste ${objetivo} repeticiones en ${duracionSegundos} s. Tu sesión se guardó en el historial.`
-        : "Práctica finalizada. Tu sesión se guardó en el historial local.";
+        ? `¡Lo lograste! 🎉 Hiciste ${objetivo} de ${objetivo} en ${duracionSegundos} segundos.`
+        : "¡Bien jugado! Guardamos tu partida. 👍";
       await window.HandMotionProgreso.actualizar();
     } catch (error) {
-      mensaje.textContent = "La práctica terminó, pero no se pudo guardar el historial.";
+      mensaje.textContent = "¡Terminaste! Pero no pudimos guardar tu partida.";
       console.error(error);
     }
   }
@@ -193,7 +200,7 @@ window.HandMotionJuego = (() => {
     video.srcObject = null;
     marco.classList.remove("en-vivo");
     estadoCamara.classList.remove("activa");
-    estadoCamara.innerHTML = "<i></i> CÁMARA INACTIVA";
+    estadoCamara.innerHTML = "<i></i> CÁMARA APAGADA";
     activar.disabled = false;
     borrarDibujo();
   }

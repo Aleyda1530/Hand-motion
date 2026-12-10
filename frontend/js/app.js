@@ -8,15 +8,18 @@
   };
 
   const ejercicios = [
-    { id: "gesto01", numero: "01", nombre: "Abrir y cerrar la mano", descripcion: "Alterna entre abrir la palma y cerrar la mano.", nivel: "Básico", disponible: true, simbolo: "✋" },
-    { id: "gesto02", numero: "02", nombre: "Abducción y aducción del pulgar", descripcion: "Separa lateralmente el pulgar de la palma y vuelve a acercarlo.", nivel: "Básico", disponible: true, simbolo: "↔" },
-    { id: "gesto03", numero: "03", nombre: "Extensión individual de dedos", descripcion: "Extiende un dedo a la vez.", nivel: "Intermedio", disponible: true, simbolo: "☝" },
-    { id: "gesto04", numero: "04", nombre: "Separación y unión de dedos", descripcion: "Separa los dedos y vuelve a juntarlos.", nivel: "Intermedio", disponible: true, simbolo: "✣" },
-    { id: "gesto05", numero: "05", nombre: "Pinza pulgar–índice", descripcion: "Junta las puntas del pulgar y del índice.", nivel: "Intermedio", disponible: true, simbolo: "◇" },
-    { id: "gesto06", numero: "06", nombre: "Flexión y extensión de dedos", descripcion: "Realiza flexiones suaves y controladas.", nivel: "Intermedio", disponible: true, simbolo: "↕" },
-    { id: "gesto07", numero: "07", nombre: "Flexión y extensión de muñeca", descripcion: "Inclina la muñeca dentro de un rango cómodo.", nivel: "Avanzado", disponible: true, simbolo: "⌁" },
-    { id: "gesto08", numero: "08", nombre: "Agarre y liberación", descripcion: "Simula un agarre suave y relaja la mano.", nivel: "Avanzado", disponible: true, simbolo: "◎" },
+    { id: "gesto01", numero: "01", nombre: "Abrir y cerrar la mano", descripcion: "Tu mano es una flor que se abre y se cierra. 🌸", nivel: "Básico", disponible: true, simbolo: "✋" },
+    { id: "gesto02", numero: "02", nombre: "Abducción y aducción del pulgar", descripcion: "Tu pulgar es una puerta que se abre. 🚪", nivel: "Básico", disponible: true, simbolo: "👍" },
+    { id: "gesto03", numero: "03", nombre: "Extensión individual de dedos", descripcion: "Cada dedito sale a saludar. 👋", nivel: "Intermedio", disponible: true, simbolo: "☝️" },
+    { id: "gesto04", numero: "04", nombre: "Separación y unión de dedos", descripcion: "Tus dedos se abren como un abanico. 🖐️", nivel: "Intermedio", disponible: true, simbolo: "🖐️" },
+    { id: "gesto05", numero: "05", nombre: "Pinza pulgar–índice", descripcion: "Tus dedos son las pinzas de un cangrejo. 🦀", nivel: "Intermedio", disponible: true, simbolo: "🦀" },
+    { id: "gesto06", numero: "06", nombre: "Flexión y extensión de dedos", descripcion: "Tus dedos son un gusanito que se estira. 🐛", nivel: "Intermedio", disponible: true, simbolo: "🐛" },
+    { id: "gesto07", numero: "07", nombre: "Flexión y extensión de muñeca", descripcion: "Tu muñeca se mueve como una ola. 🌊", nivel: "Avanzado", disponible: true, simbolo: "🌊" },
+    { id: "gesto08", numero: "08", nombre: "Agarre y liberación", descripcion: "Atrapa una pelota invisible. ⚽", nivel: "Avanzado", disponible: true, simbolo: "⚽" },
   ];
+
+  // Nivel en palabras de niño.
+  const nivelesNinos = { "Básico": "Fácil ⭐", "Intermedio": "Medio ⭐⭐", "Avanzado": "Difícil ⭐⭐⭐" };
 
   function crearTarjetas(contenedor) {
     contenedor.innerHTML = ejercicios.map((ejercicio) => `
@@ -24,7 +27,7 @@
         <span class="ejercicio-numero">HM — ${ejercicio.numero}</span>
         <span class="ejercicio-ilustracion">${ejercicio.simbolo}</span>
         <h3>${ejercicio.nombre}</h3><p>${ejercicio.descripcion}</p>
-        <div class="tarjeta-ejercicio-pie"><span class="chip-nivel ${ejercicio.disponible ? "" : "chip-bloqueado"}">${ejercicio.disponible ? ejercicio.nivel : "En preparación"}</span>${ejercicio.disponible ? '<span class="flecha-ejercicio">↗</span>' : '<span class="chip-estado">Próximamente</span>'}</div>
+        <div class="tarjeta-ejercicio-pie"><span class="chip-nivel ${ejercicio.disponible ? "" : "chip-bloqueado"}">${ejercicio.disponible ? (nivelesNinos[ejercicio.nivel] || ejercicio.nivel) : "Muy pronto"}</span>${ejercicio.disponible ? '<span class="flecha-ejercicio">↗</span>' : '<span class="chip-estado">¡Ya viene!</span>'}</div>
       </article>`).join("");
     contenedor.querySelectorAll("[data-ejercicio]").forEach((tarjeta) => {
       const abrir = () => abrirEjercicio(tarjeta.dataset.ejercicio);

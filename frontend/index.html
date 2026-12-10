@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10151f">
   <meta name="description" content="Hand motion: ejercicios de mano en una experiencia interactiva.">
-  <title>Hand motion | Entrena a tu ritmo</title>
+  <title>Hand motion | ¡Juega con tus manos!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/estilos.css">
-    <link rel="stylesheet" href="/static/css/ninos.css">
+  <link rel="stylesheet" href="/static/css/ninos.css">
 </head>
 <body>
   <div class="fondo-brillo brillo-uno"></div>
@@ -20,19 +20,19 @@
     <aside class="barra-lateral">
       <a class="marca" href="#inicio" aria-label="Hand motion, inicio">
         <span class="marca-icono"><span></span><span></span><span></span><span></span></span>
-        <span>hand<span class="marca-acento">motion</span><small>MOVE WITH PURPOSE</small></span>
+        <span>hand<span class="marca-acento">motion</span><small>¡MUEVE TUS MANITOS!</small></span>
       </a>
-      <div class="menu-etiqueta">MENÚ PRINCIPAL</div>
+      <div class="menu-etiqueta">MENÚ</div>
       <nav class="menu-principal" aria-label="Navegación principal">
         <button class="menu-enlace activo" data-vista="inicio"><span class="menu-icono">⌂</span> Inicio</button>
-        <button class="menu-enlace" data-vista="ejercicios"><span class="menu-icono">◈</span> Ejercicios</button>
-        <button class="menu-enlace" data-vista="progreso"><span class="menu-icono">↗</span> Mi progreso</button>
+        <button class="menu-enlace" data-vista="ejercicios"><span class="menu-icono">◈</span> Juegos</button>
+        <button class="menu-enlace" data-vista="progreso"><span class="menu-icono">★</span> Mis logros</button>
       </nav>
       <div class="lateral-inferior">
         <div class="ayuda-mini">
           <div class="ayuda-icono">✦</div>
-          <strong>Un paso a la vez</strong>
-          <p>Muévete con calma. La constancia también es progreso.</p>
+          <strong>¡Tú puedes!</strong>
+          <p>Mueve tus manos despacito. Cada día te sale mejor.</p>
         </div>
         <div class="version">HAND MOTION <span>·</span> PROTOTIPO 0.1</div>
       </div>
@@ -40,7 +40,7 @@
 
     <main class="contenido">
       <header class="barra-superior">
-        <div class="saludo-superior"><span class="punto-en-linea"></span> TU ESPACIO DE MOVIMIENTO</div>
+        <div class="saludo-superior"><span class="punto-en-linea"></span> ¡HOLA! VAMOS A JUGAR</div>
         <div class="acciones-superiores">
           <button class="boton-icono" id="botonSonido" aria-label="Activar o silenciar sonido" title="Sonido">♫</button>
           <div class="avatar">AQ</div>
@@ -50,75 +50,75 @@
       <section class="vista activa" id="vistaInicio">
         <div class="hero">
           <div class="hero-contenido">
-            <div class="sobre-titulo"><span></span> BIENVENIDA A HAND MOTION</div>
-            <h1>Pequeños movimientos.<br><span>Grandes avances.</span></h1>
-            <p>Explora ejercicios interactivos para practicar movimientos de la mano a tu propio ritmo.</p>
-            <button class="boton-principal" data-ir-ejercicios>Explorar ejercicios <span>↗</span></button>
+            <div class="sobre-titulo"><span></span> ¡BIENVENIDOS A HAND MOTION!</div>
+            <h1>¡Juega con<br><span>tus manos!</span></h1>
+            <p>Mueve tus manos frente a la cámara y gana estrellas.</p>
+            <button class="boton-principal" data-ir-ejercicios>¡Vamos a jugar! <span>▶</span></button>
           </div>
           <div class="hero-arte" aria-hidden="true">
             <div class="anillo anillo-externo"></div><div class="anillo anillo-interno"></div>
             <div class="orbita orbita-uno"></div><div class="orbita orbita-dos"></div>
             <div class="mano-figura">✋</div>
-            <div class="etiqueta-flotante etiqueta-cian"><i></i> MOVIMIENTO</div>
-            <div class="etiqueta-flotante etiqueta-morada"><i></i> PROGRESO</div>
+            <div class="etiqueta-flotante etiqueta-cian"><i></i> ¡MUÉVETE!</div>
+            <div class="etiqueta-flotante etiqueta-morada"><i></i> ¡GANA!</div>
           </div>
-          <div class="hero-pie"><span>01 — 08</span><span>DESCUBRE · PRACTICA · AVANZA</span></div>
+          <div class="hero-pie"><span>01 — 08</span><span>MIRA · IMITA · GANA</span></div>
         </div>
 
         <div class="seccion-cabecera">
-          <div><div class="sobre-titulo">TU ACTIVIDAD</div><h2>Resumen de práctica</h2></div>
-          <button class="enlace-simple" data-vista="progreso">Ver historial <span>→</span></button>
+          <div><div class="sobre-titulo">TUS LOGROS</div><h2>Lo que llevas</h2></div>
+          <button class="enlace-simple" data-vista="progreso">Ver todo <span>→</span></button>
         </div>
         <div class="estadisticas">
-          <article class="tarjeta-estadistica"><div class="estadistica-icono cian">◈</div><div><span class="estadistica-label">SESIONES REALIZADAS</span><strong id="totalSesiones">0</strong><small>Prácticas registradas</small></div><div class="estadistica-decoracion">01</div></article>
-          <article class="tarjeta-estadistica"><div class="estadistica-icono morado">✳</div><div><span class="estadistica-label">REPETICIONES</span><strong id="totalRepeticiones">0</strong><small>Movimientos completados</small></div><div class="estadistica-decoracion">02</div></article>
-          <article class="tarjeta-estadistica"><div class="estadistica-icono verde">⌁</div><div><span class="estadistica-label">PUNTOS ACUMULADOS</span><strong id="totalPuntos">0</strong><small>Tu recorrido de juego</small></div><div class="estadistica-decoracion">03</div></article>
+          <article class="tarjeta-estadistica"><div class="estadistica-icono cian">◈</div><div><span class="estadistica-label">VECES QUE JUGASTE</span><strong id="totalSesiones">0</strong><small>Partidas</small></div><div class="estadistica-decoracion">01</div></article>
+          <article class="tarjeta-estadistica"><div class="estadistica-icono morado">✳</div><div><span class="estadistica-label">MOVIMIENTOS</span><strong id="totalRepeticiones">0</strong><small>¡Bien hechos!</small></div><div class="estadistica-decoracion">02</div></article>
+          <article class="tarjeta-estadistica"><div class="estadistica-icono verde">⌁</div><div><span class="estadistica-label">PUNTOS</span><strong id="totalPuntos">0</strong><small>¡Sigue sumando!</small></div><div class="estadistica-decoracion">03</div></article>
         </div>
 
         <div class="seccion-cabecera ejercicios-cabecera" id="bloqueEjercicios">
-          <div><div class="sobre-titulo">EMPIEZA POR AQUÍ</div><h2>Elige tu ejercicio</h2><p class="texto-secundario">Ocho movimientos, un espacio para avanzar a tu ritmo.</p></div>
-          <span class="contador-ejercicios">08 <small>EJERCICIOS</small></span>
+          <div><div class="sobre-titulo">ELIGE UNO</div><h2>¿A qué jugamos hoy?</h2><p class="texto-secundario">8 juegos para mover tus manos.</p></div>
+          <span class="contador-ejercicios">08 <small>JUEGOS</small></span>
         </div>
         <div class="rejilla-ejercicios" id="rejillaEjercicios"></div>
       </section>
 
       <section class="vista" id="vistaEjercicios">
-        <div class="titulo-vista"><div class="sobre-titulo">BIBLIOTECA DE MOVIMIENTOS</div><h1>Ejercicios de mano</h1><p>Selecciona un movimiento para conocer sus indicaciones y practicarlo.</p></div>
+        <div class="titulo-vista"><div class="sobre-titulo">TODOS LOS JUEGOS</div><h1>Juegos de manos</h1><p>Toca un juego para empezar.</p></div>
         <div class="rejilla-ejercicios rejilla-completa" id="rejillaEjerciciosCompleta"></div>
       </section>
 
       <section class="vista" id="vistaJuego">
-        <div class="cabecera-juego"><button class="boton-volver" id="volverEjercicios">← <span>Volver a ejercicios</span></button><span class="chip-nivel" id="nivelEjercicio">BÁSICO</span></div>
+        <div class="cabecera-juego"><button class="boton-volver" id="volverEjercicios">← <span>Volver a los juegos</span></button><span class="chip-nivel" id="nivelEjercicio">BÁSICO</span></div>
         <div class="juego-layout">
           <div class="panel-camara">
-            <div class="panel-camara-cabecera"><div><span class="sobre-titulo">SEGUIMIENTO EN VIVO</span><h2 id="tituloJuego">Abrir y cerrar la mano</h2></div><span class="estado-camara" id="estadoCamara"><i></i> CÁMARA INACTIVA</span></div>
+            <div class="panel-camara-cabecera"><div><span class="sobre-titulo">¡A JUGAR!</span><h2 id="tituloJuego">Abrir y cerrar la mano</h2></div><span class="estado-camara" id="estadoCamara"><i></i> CÁMARA INACTIVA</span></div>
             <div class="marco-camara" id="marcoCamara">
               <video id="videoCamara" autoplay muted playsinline></video>
               <canvas id="canvasCamara"></canvas>
-              <div class="marcador-camara"><span></span> ÁREA DE DETECCIÓN</div>
-              <div class="mensaje-camara" id="mensajeCamara"><div class="icono-camara">◎</div><strong>Tu espacio de práctica</strong><p>Activa la cámara para comenzar el seguimiento de tu mano.</p><button class="boton-principal boton-camara" id="activarCamara">Activar cámara <span>↗</span></button></div>
+              <div class="marcador-camara"><span></span> PON TU MANO AQUÍ</div>
+              <div class="mensaje-camara" id="mensajeCamara"><div class="icono-camara">◎</div><strong>¿Listo para jugar?</strong><p>Toca el botón y muestra tu mano.</p><button class="boton-principal boton-camara" id="activarCamara">¡Empezar a jugar! <span>▶</span></button></div>
             </div>
-            <div class="barra-camara-pie"><span><i class="punto-verde"></i> Procesamiento local</span><span>Tu video no se almacena</span></div>
+            <div class="barra-camara-pie"><span><i class="punto-verde"></i> Tu cámara solo funciona aquí</span><span>No guardamos tu video</span></div>
           </div>
           <aside class="panel-instrucciones">
-            <div class="sobre-titulo">GUÍA DEL MOVIMIENTO</div>
+            <div class="sobre-titulo">¿CÓMO SE JUEGA?</div>
             <h3 id="nombreInstruccion">Abrir y cerrar la mano</h3>
             <p id="descripcionEjercicio">Alterna suavemente entre abrir la palma y cerrar la mano.</p>
-            <div class="pasos-instruccion"><div class="paso"><span>01</span><p>Coloca la mano frente a la cámara, dentro del área indicada.</p></div><div class="paso"><span>02</span><p id="pasoMovimiento">Sigue la indicación y realiza el movimiento suavemente.</p></div><div class="paso"><span>03</span><p>Descansa cuando lo necesites. No fuerces el movimiento.</p></div></div>
-            <div class="marcador-progreso"><div><span>REPETICIONES</span><strong id="repeticionesJuego">0 <small>/ 5</small></strong></div><div class="barra-progreso"><span id="barraRepeticiones"></span></div></div>
-            <div class="mensaje-estado" id="mensajeEstado" role="status" aria-live="polite">Activa la cámara para comenzar.</div>
-            <button class="boton-secundario ancho-completo" id="finalizarEjercicio" disabled>Finalizar práctica</button>
+            <div class="pasos-instruccion"><div class="paso"><span>01</span><p>¡Muestra tu mano a la cámara! 👋</p></div><div class="paso"><span>02</span><p id="pasoMovimiento">¡Imita el movimiento!</p></div><div class="paso"><span>03</span><p>Si te cansas, descansa. 😊</p></div></div>
+            <div class="marcador-progreso"><div><span>LLEVAS</span><strong id="repeticionesJuego">0 <small>/ 5</small></strong></div><div class="barra-progreso"><span id="barraRepeticiones"></span></div></div>
+            <div class="mensaje-estado" id="mensajeEstado" role="status" aria-live="polite">¡Toca el botón para empezar!</div>
+            <button class="boton-secundario ancho-completo" id="finalizarEjercicio" disabled>Terminar</button>
           </aside>
         </div>
       </section>
 
       <section class="vista" id="vistaProgreso">
-        <div class="titulo-vista"><div class="sobre-titulo">TU RECORRIDO</div><h1>Mi progreso</h1><p>Consulta las sesiones que has registrado en este dispositivo.</p></div>
-        <div class="estadisticas estadisticas-progreso"><article class="tarjeta-estadistica"><div class="estadistica-icono cian">◈</div><div><span class="estadistica-label">SESIONES</span><strong id="sesionesHistorial">0</strong><small>Sesiones guardadas</small></div></article><article class="tarjeta-estadistica"><div class="estadistica-icono morado">✳</div><div><span class="estadistica-label">REPETICIONES</span><strong id="repeticionesHistorial">0</strong><small>En todas tus sesiones</small></div></article><article class="tarjeta-estadistica"><div class="estadistica-icono verde">⌁</div><div><span class="estadistica-label">PUNTOS</span><strong id="puntosHistorial">0</strong><small>Puntos acumulados</small></div></article></div>
-        <div class="historial-panel"><div class="historial-cabecera"><div><div class="sobre-titulo">ACTIVIDAD RECIENTE</div><h2>Últimas sesiones</h2></div><span class="chip-local">GUARDADO LOCAL</span></div><div id="listaHistorial" class="lista-historial"><div class="historial-vacio">Todavía no hay sesiones registradas. Completa un ejercicio para comenzar.</div></div></div>
+        <div class="titulo-vista"><div class="sobre-titulo">TUS LOGROS</div><h1>Mis logros</h1><p>Mira todo lo que has jugado.</p></div>
+        <div class="estadisticas estadisticas-progreso"><article class="tarjeta-estadistica"><div class="estadistica-icono cian">◈</div><div><span class="estadistica-label">PARTIDAS</span><strong id="sesionesHistorial">0</strong><small>Veces que jugaste</small></div></article><article class="tarjeta-estadistica"><div class="estadistica-icono morado">✳</div><div><span class="estadistica-label">MOVIMIENTOS</span><strong id="repeticionesHistorial">0</strong><small>¡Bien hechos!</small></div></article><article class="tarjeta-estadistica"><div class="estadistica-icono verde">⌁</div><div><span class="estadistica-label">PUNTOS</span><strong id="puntosHistorial">0</strong><small>¡Sigue sumando!</small></div></article></div>
+        <div class="historial-panel"><div class="historial-cabecera"><div><div class="sobre-titulo">ÚLTIMAS PARTIDAS</div><h2>Lo último que jugaste</h2></div><span class="chip-local">GUARDADO EN ESTA COMPU</span></div><div id="listaHistorial" class="lista-historial"><div class="historial-vacio">¡Aún no has jugado! Elige un juego para empezar.</div></div></div>
       </section>
 
-      <footer class="pie-pagina"><span>HAND MOTION <b>·</b> MUÉVETE A TU RITMO</span><span>PROTOTIPO ACADÉMICO <b>·</b> 2026</span></footer>
+      <footer class="pie-pagina"><span>HAND MOTION <b>·</b> ¡MUEVE TUS MANOS!</span><span>PROTOTIPO ACADÉMICO <b>·</b> 2026</span></footer>
     </main>
   </div>
 
