@@ -1,0 +1,238 @@
+/* ==========================================================
+   HAND MOTION – Colores alegres (claro y pastel) para niños
+   Se carga al final: cambia solo los colores, no el diseño.
+   ========================================================== */
+
+:root {
+  --fondo: #FFF8EE;          /* crema */
+  --panel: #FFFFFF;
+  --panel-2: #FFF3E3;
+  --borde: #F0E2F7;
+  --texto: #2B2A4C;          /* azul oscuro, fácil de leer */
+  --suave: #5C5980;
+  --tenue: #8E8AAE;
+  --cian: #13A89E;           /* turquesa */
+  --verde: #2DBE7E;
+  --morado: #8B6CF0;
+  --azul: #4C8DF6;
+  --naranja: #FF6B6B;        /* coral */
+  --amarillo: #FFC93C;
+  --rosa: #FF7EB0;
+  --lila: #F1EBFF;
+  --sombra: 0 10px 26px rgba(124, 98, 170, .13);
+}
+
+/* ---------- Fondo general ---------- */
+body {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255, 182, 213, .35), transparent 30%),
+    radial-gradient(circle at 95% 10%, rgba(173, 222, 255, .45), transparent 32%),
+    radial-gradient(circle at 60% 100%, rgba(255, 228, 150, .35), transparent 35%),
+    var(--fondo) !important;
+  color: var(--texto);
+}
+.fondo-brillo { display: none; }
+
+/* ---------- Menú lateral (lila suave) ---------- */
+.barra-lateral, .sidebar {
+  background: var(--lila) !important;
+  border-right: 2px solid #E4D9FF !important;
+}
+.marca, .marca small { color: var(--texto); }
+.marca small, .menu-etiqueta, .version { color: #8A7DB8 !important; }
+.marca-icono { background: #FFFFFF; border-color: #D9CCFF; }
+.menu-enlace { color: #5C5980 !important; }
+.menu-enlace:hover { background: rgba(255, 255, 255, .7) !important; color: var(--texto) !important; }
+.menu-enlace.activo {
+  background: linear-gradient(110deg, #2CD4C2, #4FB8F2) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 16px rgba(44, 212, 194, .35) !important;
+}
+.ayuda-mini {
+  background: linear-gradient(145deg, #FFFFFF, #FFF1F7) !important;
+  border: 2px solid #FFD6E7 !important;
+}
+.ayuda-mini strong { color: var(--texto); }
+.ayuda-mini p { color: var(--suave) !important; }
+.ayuda-icono { color: var(--rosa) !important; }
+
+/* ---------- Barra superior ---------- */
+.barra-superior { border-bottom: 2px solid #F0E2F7 !important; }
+.saludo-superior { color: #7D6FB0 !important; }
+.boton-icono { background: #FFFFFF !important; border: 2px solid #EADFFF !important; color: var(--morado) !important; }
+.avatar { background: linear-gradient(135deg, #FFB86B, #FF7EB0) !important; color: #FFFFFF; border: 0 !important; }
+
+/* ---------- Títulos y textos ---------- */
+h1, h2, h3, .titulo-vista h1 { color: var(--texto); }
+.texto-secundario, .titulo-vista > p { color: var(--suave) !important; }
+.sobre-titulo { color: #E0548B !important; }
+.sobre-titulo span { background: #E0548B !important; }
+
+/* ---------- Portada (hero) ---------- */
+.hero, .hero-inicio, .hero-principal {
+  background:
+    radial-gradient(circle at 85% 30%, rgba(255, 255, 255, .7), transparent 35%),
+    linear-gradient(120deg, #B9E9FF 0%, #D9CCFF 50%, #FFD3E6 100%) !important;
+  border: 0 !important;
+  color: var(--texto) !important;
+  box-shadow: var(--sombra) !important;
+}
+.hero:after { display: none !important; }
+.hero h1, .hero h2 { color: var(--texto) !important; }
+.hero h1 span { color: #E0548B !important; }
+.hero p, .hero-contenido > p { color: #4A4770 !important; }
+.etiqueta-flotante { background: rgba(255, 255, 255, .85) !important; color: var(--texto); border-color: #FFFFFF !important; }
+.hero-pie { color: #6E6A93 !important; }
+.anillo, .orbita { border-color: rgba(139, 108, 240, .25) !important; }
+
+/* ---------- Botones ---------- */
+[data-ir-ejercicios], #activarCamara {
+  background: linear-gradient(135deg, #FF8A80, #FF6B8B) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 0 #D94F6F !important;
+}
+.boton-principal { color: #FFFFFF; }
+.boton-jugar {
+  background: linear-gradient(110deg, #2CD4C2, #4FB8F2) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 0 #2A9CB8;
+}
+.boton-secundario {
+  background: #FFFFFF !important;
+  border: 2px solid #E6DCFF !important;
+  color: var(--texto) !important;
+}
+.boton-volver { color: var(--suave) !important; }
+.enlace-simple { color: var(--cian) !important; }
+
+/* ---------- Tarjetas generales (blancas con borde de color) ---------- */
+.tarjeta-estadistica, .tarjeta-ejercicio, .tarjeta-progreso,
+.panel-camara, .panel-instrucciones, .historial-panel {
+  background: #FFFFFF !important;
+  border: 2px solid var(--borde) !important;
+  box-shadow: var(--sombra) !important;
+  color: var(--texto);
+}
+.tarjeta-estadistica:nth-child(1) { border-color: #BDEFE9 !important; }
+.tarjeta-estadistica:nth-child(2) { border-color: #DCD0FF !important; }
+.tarjeta-estadistica:nth-child(3) { border-color: #FFE3A6 !important; }
+.estadistica-label, .tarjeta-estadistica small { color: var(--tenue) !important; }
+.tarjeta-estadistica strong { color: var(--texto); }
+.estadistica-decoracion { color: rgba(139, 108, 240, .06) !important; }
+
+/* Tarjetas de ejercicios: cada una con su color pastel */
+.tarjeta-ejercicio:nth-child(4n+1) .ejercicio-imagen { background: linear-gradient(135deg, #D7F3FF, #BEE6FF) !important; }
+.tarjeta-ejercicio:nth-child(4n+2) .ejercicio-imagen { background: linear-gradient(135deg, #FFE0EC, #FFC9DE) !important; }
+.tarjeta-ejercicio:nth-child(4n+3) .ejercicio-imagen { background: linear-gradient(135deg, #FFF1C9, #FFE19A) !important; }
+.tarjeta-ejercicio:nth-child(4n+4) .ejercicio-imagen { background: linear-gradient(135deg, #DDF7E6, #C3EED3) !important; }
+.tarjeta-ejercicio.disponible:hover { border-color: #9EE5DC !important; box-shadow: 0 14px 28px rgba(44, 212, 194, .22) !important; }
+.tarjeta-ejercicio h3 { color: var(--texto); }
+.tarjeta-ejercicio p { color: var(--suave) !important; }
+.ejercicio-numero { color: #A08FD6 !important; }
+.flecha-ejercicio { color: var(--naranja) !important; }
+
+.chip-nivel, .chip-estado {
+  background: #F1EBFF !important;
+  border: 1px solid #DCD0FF !important;
+  color: #6B4FD8 !important;
+}
+.chip-local { background: #E3F8F0 !important; color: #1E9C6A !important; }
+.contador-ejercicios { background: linear-gradient(135deg, #FFB86B, #FF7EB0) !important; color: #FFFFFF !important; }
+
+/* ---------- Mis logros ---------- */
+.progreso-imagen { background: linear-gradient(135deg, #D7F3FF, #FFE0EC) !important; }
+.nivel-medalla { background: linear-gradient(135deg, #FFC93C, #FF9F43) !important; color: #FFFFFF !important; }
+.progreso-barra-fondo, .barra-progreso { background: #EFE8FA !important; }
+.progreso-barra-valor { background: linear-gradient(90deg, #2CD4C2, #4FB8F2) !important; }
+.historial-vacio { color: var(--suave) !important; }
+.fila-historial { border-top: 2px solid var(--borde) !important; }
+.fila-historial small { color: var(--tenue) !important; }
+.pie-pagina { color: var(--tenue) !important; border-top: 2px solid var(--borde) !important; }
+
+/* ---------- Pantalla de ejercicio ---------- */
+.imagen-guia-movimiento {
+  background: linear-gradient(135deg, #D7F3FF, #FFE0EC) !important;
+  border: 2px solid #DCD0FF !important;
+}
+.estado-camara { color: var(--tenue) !important; }
+.barra-camara-pie { color: var(--tenue) !important; }
+.paso p { color: var(--suave) !important; }
+.paso span { color: #E0548B !important; }
+.pasos-instruccion { border-color: var(--borde) !important; }
+.mensaje-estado {
+  background: #EFFBF8 !important;
+  border: 2px solid #BDEFE9 !important;
+  color: #1C6E66 !important;
+}
+.marcador-progreso > div:first-child span { color: var(--tenue) !important; }
+#botonEscuchar { background: #EFFBF8 !important; border-color: #9EE5DC !important; color: #13857D !important; }
+#botonEscuchar:hover { background: #D9F5EF !important; }
+#repeticionesJuego .estrella { color: #E3DBF2 !important; }
+
+/* La cámara sigue oscura (es una "pantalla"), pero con marco de color */
+#marcoCamara, .marco-camara {
+  border: 3px solid #BFE9FF !important;
+  box-shadow: 0 8px 22px rgba(79, 184, 242, .2) !important;
+}
+#marcoCamara:not(.en-vivo) { background: linear-gradient(160deg, #EAF7FF, #F6EFFF) !important; }
+.mensaje-camara strong { color: var(--texto); }
+.mensaje-camara p { color: var(--suave) !important; }
+.icono-camara { color: var(--azul) !important; }
+.marcador-camara { color: #6E8FB0 !important; }
+
+/* ---------- Videojuegos: tarjetas de colores pastel ---------- */
+.tarjeta-minijuego {
+  background: #FFFFFF !important;
+  border: 2px solid var(--borde) !important;
+  box-shadow: var(--sombra) !important;
+}
+.tarjeta-minijuego:hover { box-shadow: 0 16px 30px rgba(124, 98, 170, .2) !important; }
+.arte-globos  { background: radial-gradient(circle at 50% 45%, #FFE6F0, #FFC4DA 80%) !important; }
+.arte-frutas  { background: radial-gradient(circle at 50% 45%, #FFF0DE, #FFCF9E 80%) !important; }
+.arte-pez     { background: radial-gradient(circle at 50% 45%, #E3F6FF, #A9DFFF 80%) !important; }
+.arte-espacio { background: radial-gradient(circle at 50% 45%, #FFF8D6, #FFE68A 80%) !important; }
+.juego-globos  { border-color: #FFC9DE !important; }
+.juego-frutas  { border-color: #FFD9B0 !important; }
+.juego-pez     { border-color: #BFE6FF !important; }
+.juego-espacio { border-color: #FFE89A !important; }
+.minijuego-contenido h2 { color: var(--texto) !important; }
+.minijuego-contenido p { color: var(--suave) !important; }
+.minijuego-contenido .chip-nivel { background: #FFF0F6 !important; border-color: #FFC9DE !important; color: #D9437E !important; }
+
+/* Botones de nivel */
+.nivel-juego {
+  background: #FFF6D9 !important;
+  border: 2px solid #FFD66B !important;
+  color: #9A6A00 !important;
+}
+.nivel-juego:hover { background: #FFEDB0 !important; }
+.nivel-juego.bloqueado {
+  background: #F4F1FA !important;
+  border-color: #E4DEF0 !important;
+  color: #8F88A8 !important;
+}
+
+/* Panel del videojuego en curso */
+.panel-minijuego {
+  background: linear-gradient(160deg, #FFFFFF, #F6F1FF) !important;
+  border: 2px solid #DCD0FF !important;
+  color: var(--texto) !important;
+  box-shadow: var(--sombra) !important;
+}
+.minijuego-cabecera .sobre-titulo { color: #E0548B !important; }
+.minijuego-cabecera h2 { color: var(--texto) !important; }
+.minijuego-cabecera p { color: var(--suave) !important; }
+.marcador-minijuego { background: #F1EBFF !important; }
+.marcador-minijuego span { color: #7D6FB0 !important; }
+.marcador-minijuego strong { color: #6B4FD8 !important; }
+.mensaje-minijuego { color: #D9437E !important; }
+.objetivo-videojuego { background: #FFFFFF !important; border-color: #E6DCFF !important; }
+.objetivo-videojuego small { color: var(--tenue) !important; }
+.objetivo-videojuego.completado { background: #E3F8F0 !important; border-color: #8FE0BC !important; }
+.panel-minijuego.mision-completada { border-color: #8FE0BC !important; box-shadow: 0 0 26px rgba(45, 190, 126, .25) !important; }
+
+/* Estrellas ganadas: amarillo brillante */
+#repeticionesJuego .estrella.llena {
+  color: #FFC93C !important;
+  text-shadow: 0 0 10px rgba(255, 201, 60, .6), 0 2px 0 #E8A800;
+}

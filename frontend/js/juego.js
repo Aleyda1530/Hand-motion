@@ -46,11 +46,28 @@ window.HandMotionJuego = (() => {
 
   // ---------- Voz: el juego lee las instrucciones en voz alta ----------
   let vozEspanol = null;
+  // Voces femeninas, suaves y cálidas, en orden de preferencia.
+  // Las "Mejorada"/"Premium"/"Enhanced" de la Mac suenan mucho más naturales.
+  const VOCES_PREFERIDAS = [
+    "paulina", "flo", "sandy", "shelley", "marisol", "angélica", "angelica",
+    "mónica", "monica", "soledad", "google español de estados unidos",
+    "google español", "dalia", "elvira", "paloma", "sabina", "helena", "laura",
+  ];
+  function puntajeVoz(voz) {
+    const nombre = voz.name.toLowerCase();
+    let puntos = 0;
+    const posicion = VOCES_PREFERIDAS.findIndex((v) => nombre.includes(v));
+    if (posicion >= 0) puntos += 100 - posicion * 5;
+    if (/mejorad|premium|enhanced|natural/.test(nombre)) puntos += 60;
+    if (voz.lang === "es-MX" || voz.lang === "es-US") puntos += 20;
+    if (/eddy|reed|rocko|grandpa|abuelo|jorge|diego|juan|carlos|raul|raúl|pablo|alvaro|álvaro|gerardo|jorge|tomas|tomás/.test(nombre)) puntos -= 80;
+    return puntos;
+  }
   function elegirVoz() {
-    const voces = window.speechSynthesis.getVoices();
-    vozEspanol = voces.find((v) => v.lang === "es-MX")
-      || voces.find((v) => v.lang.startsWith("es"))
-      || null;
+    const voces = window.speechSynthesis.getVoices().filter((v) => v.lang.startsWith("es"));
+    voces.sort((a, b) => puntajeVoz(b) - puntajeVoz(a));
+    vozEspanol = voces[0] || null;
+    if (vozEspanol) console.log("Voz elegida:", vozEspanol.name, vozEspanol.lang);
   }
   if ("speechSynthesis" in window) {
     elegirVoz();
@@ -67,8 +84,8 @@ window.HandMotionJuego = (() => {
     const frase = new SpeechSynthesisUtterance(limpio);
     frase.lang = vozEspanol ? vozEspanol.lang : "es-ES";
     if (vozEspanol) frase.voice = vozEspanol;
-    frase.rate = 0.9;    // un poco más lento, para niños
-    frase.pitch = 1.2;   // un poco más agudo y alegre
+    frase.rate = 0.85;   // más despacito, para niños
+    frase.pitch = 1.3;   // más agudo, alegre e infantil
     window.speechSynthesis.speak(frase);
   }
 
