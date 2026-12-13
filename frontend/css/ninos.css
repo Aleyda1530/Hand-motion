@@ -173,3 +173,26 @@ body { font-size: 18px; }
 .juego-layout:has(#panelMinijuego:not([hidden])) .mensaje-camara strong { font-size: 18px; }
 .juego-layout:has(#panelMinijuego:not([hidden])) .mensaje-camara p { font-size: 14px; margin: 4px 0 10px; }
 .juego-layout:has(#panelMinijuego:not([hidden])) .icono-camara { display: none; }
+
+/* ---------- Niveles de los videojuegos ---------- */
+.niveles-juego { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.nivel-juego {
+  font: 700 14px Manrope, sans-serif;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 210, 63, .5);
+  background: rgba(255, 210, 63, .12);
+  color: #ffe27a;
+  cursor: pointer;
+  transition: .2s;
+}
+.nivel-juego:hover { transform: scale(1.06); background: rgba(255, 210, 63, .25); }
+.nivel-juego.bloqueado {
+  border-color: rgba(255, 255, 255, .15);
+  background: rgba(255, 255, 255, .05);
+  color: #7d8796;
+  cursor: not-allowed;
+  transform: none;
+}
+.panel-minijuego .boton-siguiente-nivel { display: block; margin: 14px auto 0; font-size: 18px; }
+.juego-layout:has(#panelMinijuego:not([hidden])) #marcoCamara .celebracion-texto { font-size: 28px; padding: 10px 18px; }

@@ -10,7 +10,7 @@ window.HandMotionVideojuegos = (() => {
   const puntuacion = document.getElementById("puntuacionMinijuego");
   const mensaje = document.getElementById("mensajeMinijuego");
 
-  const objetivo = 5;
+  let objetivo = 5;   // cambia según el nivel elegido
 
   const videojuegos = {
     globos: {
@@ -50,6 +50,41 @@ window.HandMotionVideojuegos = (() => {
     },
   };
 
+  // Niveles de cada videojuego: movimientos a lograr y velocidad de los objetos.
+  const NIVELES = [
+    { numero: 1, meta: 3, velocidad: 1.3 },   // más lento, para aprender
+    { numero: 2, meta: 5, velocidad: 1 },
+    { numero: 3, meta: 8, velocidad: 0.7 },   // los objetos caen más rápido
+  ];
+  const CLAVE_GUARDADO = "handmotion-niveles";
+
+  // El avance se guarda en el navegador para seguir desde ahí la próxima vez.
+  function leerDesbloqueados() {
+    try {
+      return JSON.parse(localStorage.getItem(CLAVE_GUARDADO)) || {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function nivelDesbloqueado(id) {
+    return Math.min(NIVELES.length, leerDesbloqueados()[id] || 1);
+  }
+
+  function desbloquear(id, numero) {
+    const datos = leerDesbloqueados();
+    if ((datos[id] || 1) < numero) {
+      datos[id] = numero;
+      try {
+        localStorage.setItem(CLAVE_GUARDADO, JSON.stringify(datos));
+      } catch (error) {
+        console.warn("No se pudo guardar el nivel:", error);
+      }
+    }
+  }
+
+  let nivelActual = NIVELES[1];
+  let ejercicioBase = null;
   let videojuegoActual = null;
   let avance = 0;
   let temporizadorObjetos = null;
@@ -133,7 +168,7 @@ window.HandMotionVideojuegos = (() => {
     objeto.style.left = `${7 + Math.random() * 82}%`;
     objeto.style.setProperty(
       "--duracion-caida",
-      `${3.5 + Math.random() * 2.5}s`
+      `${(3.5 + Math.random() * 2.5) * nivelActual.velocidad}s`
     );
 
     objeto.addEventListener("animationend", () => {
@@ -269,6 +304,16 @@ window.HandMotionVideojuegos = (() => {
     if (avance >= objetivo) {
       activo = false;
 
+      // Desbloquear el siguiente nivel, si existe.
+      const siguiente = NIVELES[nivelActual.numero];
+      if (siguiente) {
+        desbloquear(videojuegoActual, siguiente.numero);
+        mensaje.textContent = `¡NIVEL ${nivelActual.numero} SUPERADO! 🏆 ¡Desbloqueaste el nivel ${siguiente.numero}!`;
+        mostrarBotonSiguiente(videojuegoActual, siguiente.numero);
+      } else {
+        mensaje.textContent = "¡COMPLETASTE TODOS LOS NIVELES! ¡ERES UN CAMPEÓN! 🏆";
+      }
+
       if (temporizadorObjetos) {
         window.clearInterval(temporizadorObjetos);
         temporizadorObjetos = null;
@@ -277,6 +322,16 @@ window.HandMotionVideojuegos = (() => {
       panel.classList.add("mision-completada");
       crearCelebracion();
     }
+  }
+
+
+  /* Botón para pasar directo al siguiente nivel. */
+  function mostrarBotonSiguiente(id, numero) {
+    const boton = document.createElement("button");
+    boton.className = "boton-jugar boton-siguiente-nivel";
+    boton.textContent = `¡Jugar nivel ${numero}! ▶`;
+    boton.addEventListener("click", () => iniciar(id, ejercicioBase, numero));
+    mensaje.insertAdjacentElement("afterend", boton);
   }
 
 
@@ -297,7 +352,7 @@ window.HandMotionVideojuegos = (() => {
 
 
   /* Iniciar el videojuego elegido. */
-  function iniciar(id, ejercicio) {
+  function iniciar(id, ejercicio, numeroNivel) {
 
     detener();
 
@@ -306,12 +361,18 @@ window.HandMotionVideojuegos = (() => {
       return;
     }
 
+    // Elegir el nivel: el pedido, sin pasar del último desbloqueado.
+    const maximo = nivelDesbloqueado(id);
+    nivelActual = NIVELES[Math.min(numeroNivel || maximo, maximo) - 1];
+    objetivo = nivelActual.meta;
+    ejercicioBase = ejercicio;
+
     videojuegoActual = id;
     avance = 0;
     siguienteObjeto = 0;
     activo = true;
 
-    titulo.textContent = videojuegos[id].titulo;
+    titulo.textContent = `${videojuegos[id].titulo} · Nivel ${nivelActual.numero}`;
     instruccion.textContent = videojuegos[id].instruccion;
     etiqueta.textContent = videojuegos[id].etiqueta;
     puntuacion.textContent = `0 / ${objetivo}`;
@@ -328,7 +389,7 @@ window.HandMotionVideojuegos = (() => {
       crearObjeto();
       crearObjeto();
 
-      const intervalo = id === "espacio" ? 750 : 1050;
+      const intervalo = (id === "espacio" ? 750 : 1050) * nivelActual.velocidad;
 
       temporizadorObjetos = window.setInterval(() => {
 
@@ -347,6 +408,7 @@ window.HandMotionVideojuegos = (() => {
       ...ejercicio,
       nombre: videojuegos[id].titulo,
       descripcion: videojuegos[id].descripcion,
+      meta: objetivo,
       modoMinijuego: true,
     };
 
@@ -370,6 +432,7 @@ window.HandMotionVideojuegos = (() => {
 
     panel.hidden = true;
     panel.classList.remove("mision-completada");
+    panel.querySelectorAll(".boton-siguiente-nivel").forEach((boton) => boton.remove());
 
     escenario.innerHTML = "";
     escenario.className = "escenario-minijuego";
@@ -384,6 +447,8 @@ window.HandMotionVideojuegos = (() => {
     iniciar,
     detener,
     registrarAcierto,
+    nivelDesbloqueado,
+    NIVELES,
   };
 
 })();

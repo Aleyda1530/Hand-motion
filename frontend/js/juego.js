@@ -21,7 +21,7 @@ window.HandMotionJuego = (() => {
   let inicioSesion = 0;
   let callbackMinijuego = null;
 
-  const objetivo = 5;
+  let objetivo = 5;   // los videojuegos lo cambian según su nivel
   const alias = "Invitado";
 
   // Instrucción del paso 02 de la guía para cada ejercicio.
@@ -95,6 +95,7 @@ window.HandMotionJuego = (() => {
     }
 
     ejercicioActual = ejercicio;
+    objetivo = ejercicio.meta || 5;
     repeticiones = 0;
     intentos = 0;
     puntos = 0;
@@ -345,7 +346,7 @@ window.HandMotionJuego = (() => {
     }
     capa.innerHTML = `<div class="celebracion-texto">${texto}</div>${confeti}`;
     marco.appendChild(capa);
-    hablar(final ? "¡Lo lograste! Hiciste cinco de cinco." : texto);
+    hablar(final ? `¡Lo lograste! Hiciste ${objetivo} de ${objetivo}.` : texto);
     setTimeout(() => capa.remove(), final ? 3000 : 1600);
 
     // Al completar las 5, el sonido de acierto suena 3 veces como una melodía.

@@ -165,6 +165,11 @@
 
     vistaActual = nombre;
 
+    // Actualizar los candados de nivel al abrir Videojuegos.
+    if (nombre === "juegos") {
+      pintarNiveles();
+    }
+
     // Actualizar el historial cuando se abre Mi progreso.
     if (nombre === "progreso") {
       actualizarProgreso();
@@ -261,7 +266,7 @@
      ABRIR UN VIDEOJUEGO
   ================================= */
 
-  function abrirVideojuego(id) {
+  function abrirVideojuego(id, nivel) {
 
     const ejercicioId = videojuegos[id];
 
@@ -283,7 +288,7 @@
 
     cambiarVista("juego");
 
-    window.HandMotionVideojuegos.iniciar(id, ejercicio);
+    window.HandMotionVideojuegos.iniciar(id, ejercicio, nivel);
   }
 
 
@@ -340,6 +345,51 @@
 
     });
 
+  });
+
+
+  /* ================================
+     NIVELES DE LOS VIDEOJUEGOS
+  ================================= */
+
+  // Dibuja los botones de nivel (⭐, ⭐⭐, ⭐⭐⭐ o 🔒) en cada tarjeta de videojuego.
+  function pintarNiveles() {
+    const modulo = window.HandMotionVideojuegos;
+    if (!modulo || !modulo.NIVELES) return;
+
+    document.querySelectorAll(".tarjeta-minijuego").forEach((tarjeta) => {
+      const boton = tarjeta.querySelector("[data-iniciar-minijuego]");
+      if (!boton) return;
+
+      const id = boton.dataset.iniciarMinijuego;
+      const maximo = modulo.nivelDesbloqueado(id);
+
+      let fila = tarjeta.querySelector(".niveles-juego");
+      if (!fila) {
+        fila = document.createElement("div");
+        fila.className = "niveles-juego";
+        boton.insertAdjacentElement("beforebegin", fila);
+      }
+
+      fila.innerHTML = modulo.NIVELES.map((nivel) => {
+        const abierto = nivel.numero <= maximo;
+        return `<button class="nivel-juego ${abierto ? "" : "bloqueado"}"
+          data-juego="${id}" data-nivel="${nivel.numero}"
+          ${abierto ? "" : "disabled"} title="${nivel.meta} movimientos">
+          ${abierto ? "⭐".repeat(nivel.numero) : "🔒"} Nivel ${nivel.numero}
+        </button>`;
+      }).join("");
+
+      boton.textContent = `¡Jugar nivel ${maximo}! →`;
+    });
+  }
+
+  // Al tocar un nivel desbloqueado, empezar ese nivel.
+  document.addEventListener("click", (evento) => {
+    const botonNivel = evento.target.closest("[data-juego][data-nivel]");
+    if (botonNivel && !botonNivel.disabled) {
+      abrirVideojuego(botonNivel.dataset.juego, Number(botonNivel.dataset.nivel));
+    }
   });
 
 
@@ -406,6 +456,9 @@
     }
 
   });
+
+  // Dibujar los niveles de los videojuegos.
+  pintarNiveles();
 
   // Cargar el progreso inicial.
   actualizarProgreso();
