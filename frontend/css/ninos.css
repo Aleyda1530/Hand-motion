@@ -168,3 +168,8 @@ body { font-size: 18px; }
   transition: .2s;
 }
 #botonEscuchar:hover { background: rgba(85, 217, 208, .22); transform: scale(1.04); }
+/* ---------- Videojuegos: la cámara es más pequeña, el botón también ---------- */
+.juego-layout:has(#panelMinijuego:not([hidden])) .boton-camara { font-size: 16px; padding: 12px 18px; }
+.juego-layout:has(#panelMinijuego:not([hidden])) .mensaje-camara strong { font-size: 18px; }
+.juego-layout:has(#panelMinijuego:not([hidden])) .mensaje-camara p { font-size: 14px; margin: 4px 0 10px; }
+.juego-layout:has(#panelMinijuego:not([hidden])) .icono-camara { display: none; }

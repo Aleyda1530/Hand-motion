@@ -1,3 +1,4 @@
+
 """Persistencia local del historial; no almacena imágenes ni videos."""
 
 import sqlite3
@@ -38,14 +39,22 @@ def guardar_sesion(datos: dict) -> int:
         "puntos": max(0, int(datos.get("puntos", 0))),
         "duracion_segundos": max(0, int(datos.get("duracion_segundos", 0))),
     }
+
     if not campos["ejercicio_id"].startswith("gesto"):
         raise ValueError("El identificador del ejercicio no es válido.")
 
     with conectar() as conexion:
         cursor = conexion.execute("""
-            INSERT INTO sesiones (alias, ejercicio_id, repeticiones, intentos, puntos, duracion_segundos)
-            VALUES (:alias, :ejercicio_id, :repeticiones, :intentos, :puntos, :duracion_segundos)
+            INSERT INTO sesiones (
+                alias, ejercicio_id, repeticiones,
+                intentos, puntos, duracion_segundos
+            )
+            VALUES (
+                :alias, :ejercicio_id, :repeticiones,
+                :intentos, :puntos, :duracion_segundos
+            )
         """, campos)
+
         return int(cursor.lastrowid)
 
 
@@ -53,8 +62,43 @@ def obtener_historial(alias: str = "") -> list[dict]:
     with conectar() as conexion:
         if alias.strip():
             filas = conexion.execute(
-                "SELECT * FROM sesiones WHERE alias = ? ORDER BY fecha DESC LIMIT 30", (alias.strip()[:40],)
+                """
+                SELECT * FROM sesiones
+                WHERE alias = ?
+                ORDER BY fecha DESC
+                LIMIT 30
+                """,
+                (alias.strip()[:40],)
             ).fetchall()
         else:
-            filas = conexion.execute("SELECT * FROM sesiones ORDER BY fecha DESC LIMIT 30").fetchall()
+            filas = conexion.execute("""
+                SELECT * FROM sesiones
+                ORDER BY fecha DESC
+                LIMIT 30
+            """).fetchall()
+
     return [dict(fila) for fila in filas]
+
+
+def obtener_repeticiones_por_ejercicio(alias: str = "") -> dict:
+    """Suma todas las repeticiones acumuladas de cada ejercicio."""
+
+    with conectar() as conexion:
+        if alias.strip():
+            filas = conexion.execute("""
+                SELECT ejercicio_id, SUM(repeticiones) AS total
+                FROM sesiones
+                WHERE alias = ?
+                GROUP BY ejercicio_id
+            """, (alias.strip()[:40],)).fetchall()
+        else:
+            filas = conexion.execute("""
+                SELECT ejercicio_id, SUM(repeticiones) AS total
+                FROM sesiones
+                GROUP BY ejercicio_id
+            """).fetchall()
+
+    return {
+        fila["ejercicio_id"]: fila["total"]
+        for fila in filas
+    }

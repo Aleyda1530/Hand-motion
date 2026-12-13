@@ -1,3 +1,4 @@
+
 """Punto de entrada de la API local de Hand motion."""
 
 from pathlib import Path
@@ -13,7 +14,13 @@ from backend.ejerciciosMano.gesto05 import Gesto05
 from backend.ejerciciosMano.gesto06 import Gesto06
 from backend.ejerciciosMano.gesto07 import Gesto07
 from backend.ejerciciosMano.gesto08 import Gesto08
-from backend.storage.base_datos import inicializar_bd, guardar_sesion, obtener_historial
+from backend.storage.base_datos import (
+    inicializar_bd,
+    guardar_sesion,
+    obtener_historial,
+    obtener_repeticiones_por_ejercicio,
+)
+from backend.game.niveles import obtener_progreso
 from backend.vision.hand_tracker import HandTracker
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -66,8 +73,10 @@ def listar_ejercicios():
 @app.post("/api/ejercicios/<ejercicio_id>/reiniciar")
 def reiniciar_ejercicio(ejercicio_id):
     ejercicio = ejercicios.get(ejercicio_id)
+
     if ejercicio is None:
         return jsonify({"error": "El ejercicio solicitado no existe."}), 404
+
     ejercicio.reiniciar()
     return jsonify({"mensaje": "Ejercicio reiniciado."})
 
@@ -80,6 +89,7 @@ def detectar_gesto():
 
     if ejercicio_id not in ejercicios:
         return jsonify({"error": "El ejercicio solicitado no existe."}), 400
+
     if not imagen_data or "," not in imagen_data:
         return jsonify({"error": "No se recibió un fotograma válido."}), 400
 
@@ -92,23 +102,37 @@ def detectar_gesto():
         return jsonify({"error": "El fotograma está vacío o tiene un formato no válido."}), 400
 
     landmarks = tracker.detectar(imagen)
+
     if landmarks is None:
         return jsonify({
             "mano_detectada": False,
-            "resultado": {"estado": "NOT_DETECTED", "mensaje": "Coloca la mano dentro del recuadro.", "repeticion_completada": False, "repeticiones": 0, "metrica": None},
+            "resultado": {
+                "estado": "NOT_DETECTED",
+                "mensaje": "Coloca la mano dentro del recuadro.",
+                "repeticion_completada": False,
+                "repeticiones": 0,
+                "metrica": None,
+            },
         })
 
     resultado = ejercicios[ejercicio_id].evaluar(landmarks)
-    return jsonify({"mano_detectada": True, "landmarks": landmarks, "resultado": resultado.a_dict()})
+
+    return jsonify({
+        "mano_detectada": True,
+        "landmarks": landmarks,
+        "resultado": resultado.a_dict(),
+    })
 
 
 @app.post("/api/sesiones")
 def registrar_sesion():
     datos = request.get_json(silent=True) or {}
+
     try:
         sesion_id = guardar_sesion(datos)
     except (KeyError, TypeError, ValueError) as error:
         return jsonify({"error": str(error)}), 400
+
     return jsonify({"id": sesion_id, "mensaje": "Sesión guardada."}), 201
 
 
@@ -116,6 +140,33 @@ def registrar_sesion():
 def historial():
     alias = request.args.get("alias", "")
     return jsonify(obtener_historial(alias))
+
+
+@app.get("/api/progreso")
+def progreso():
+    """Devuelve el avance acumulado e independiente de cada ejercicio."""
+
+    alias = request.args.get("alias", "")
+    acumulados = obtener_repeticiones_por_ejercicio(alias)
+
+    resultado = []
+
+    for ejercicio in EJERCICIOS:
+        total = acumulados.get(ejercicio["id"], 0)
+        avance = obtener_progreso(total)
+
+        resultado.append({
+            **ejercicio,
+            "repeticiones_acumuladas": total,
+            "nivel_progreso": avance["nivel"],
+            "numero_nivel": avance["numero_nivel"],
+            "meta_actual": avance["meta_actual"],
+            "siguiente_meta": avance["siguiente_meta"],
+            "porcentaje": avance["porcentaje"],
+            "completado": avance["completado"],
+        })
+
+    return jsonify(resultado)
 
 
 if __name__ == "__main__":

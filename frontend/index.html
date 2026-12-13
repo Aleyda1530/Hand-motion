@@ -24,9 +24,21 @@
       </a>
       <div class="menu-etiqueta">MENÚ</div>
       <nav class="menu-principal" aria-label="Navegación principal">
-        <button class="menu-enlace activo" data-vista="inicio"><span class="menu-icono">⌂</span> Inicio</button>
-        <button class="menu-enlace" data-vista="ejercicios"><span class="menu-icono">◈</span> Juegos</button>
-        <button class="menu-enlace" data-vista="progreso"><span class="menu-icono">★</span> Mis logros</button>
+        <button class="menu-enlace activo" data-vista="inicio">
+          <span class="menu-icono">⌂</span> Inicio
+        </button>
+
+        <button class="menu-enlace" data-vista="ejercicios">
+          <span class="menu-icono">◈</span> Ejercicios
+        </button>
+
+        <button class="menu-enlace" data-vista="juegos">
+          <span class="menu-icono">🎮</span> Videojuegos
+        </button>
+
+        <button class="menu-enlace" data-vista="progreso">
+          <span class="menu-icono">★</span> Mis logros
+        </button>
       </nav>
       <div class="lateral-inferior">
         <div class="ayuda-mini">
@@ -76,46 +88,278 @@
         </div>
 
         <div class="seccion-cabecera ejercicios-cabecera" id="bloqueEjercicios">
-          <div><div class="sobre-titulo">ELIGE UNO</div><h2>¿A qué jugamos hoy?</h2><p class="texto-secundario">8 juegos para mover tus manos.</p></div>
-          <span class="contador-ejercicios">08 <small>JUEGOS</small></span>
+          <div><div class="sobre-titulo">ELIGE UNO</div><h2>¿Qué movemos hoy?</h2><p class="texto-secundario">8 ejercicios para mover tus manos.</p></div>
+          <span class="contador-ejercicios">08 <small>EJERCICIOS</small></span>
         </div>
         <div class="rejilla-ejercicios" id="rejillaEjercicios"></div>
       </section>
 
       <section class="vista" id="vistaEjercicios">
-        <div class="titulo-vista"><div class="sobre-titulo">TODOS LOS JUEGOS</div><h1>Juegos de manos</h1><p>Toca un juego para empezar.</p></div>
+        <div class="titulo-vista"><div class="sobre-titulo">TODOS LOS EJERCICIOS</div><h1>Ejercicios de mano</h1><p>Toca uno para empezar.</p></div>
         <div class="rejilla-ejercicios rejilla-completa" id="rejillaEjerciciosCompleta"></div>
       </section>
 
+
+      <!-- SECCIÓN DE VIDEOJUEGOS -->
+      <section class="vista" id="vistaJuegos">
+
+        <div class="titulo-vista">
+          <div class="sobre-titulo">¡ES HORA DE JUGAR!</div>
+          <h1>Videojuegos</h1>
+          <p>Diviértete mientras ejercitas tus movimientos de mano.</p>
+        </div>
+
+        <div class="rejilla-minijuegos">
+
+          <!-- VIDEOJUEGO 1 -->
+          <article class="tarjeta-minijuego juego-globos">
+            <div class="minijuego-arte arte-globos">
+              <span>🎈</span>
+              <span>🎈</span>
+              <span>🎈</span>
+              <span>✨</span>
+            </div>
+
+            <div class="minijuego-contenido">
+              <span class="chip-nivel">MISIÓN 01</span>
+              <h2>¡Explota los globos!</h2>
+              <p>Abre y cierra tu mano para hacer explotar los globos.</p>
+              <button class="boton-jugar" data-iniciar-minijuego="globos">
+                ¡Jugar ahora! →
+              </button>
+            </div>
+          </article>
+
+          <!-- VIDEOJUEGO 2 -->
+          <article class="tarjeta-minijuego juego-frutas">
+            <div class="minijuego-arte arte-frutas">
+              <span>🍎</span>
+              <span>🍊</span>
+              <span>🍓</span>
+              <span>🍐</span>
+            </div>
+
+            <div class="minijuego-contenido">
+              <span class="chip-nivel">MISIÓN 02</span>
+              <h2>Atrapa las frutas</h2>
+              <p>Utiliza la pinza de tus dedos para recoger deliciosas frutas.</p>
+              <button class="boton-jugar" data-iniciar-minijuego="frutas">
+                ¡Jugar ahora! →
+              </button>
+            </div>
+          </article>
+
+          <!-- VIDEOJUEGO 3 -->
+          <article class="tarjeta-minijuego juego-pez">
+            <div class="minijuego-arte arte-pez">
+              <span>🐠</span>
+              <span>🐟</span>
+              <span>🫧</span>
+              <span>🪸</span>
+            </div>
+
+            <div class="minijuego-contenido">
+              <span class="chip-nivel">MISIÓN 03</span>
+              <h2>Alimenta al pececito</h2>
+              <p>Separa y junta tus dedos para ayudar al pececito.</p>
+              <button class="boton-jugar" data-iniciar-minijuego="pez">
+                ¡Jugar ahora! →
+              </button>
+            </div>
+          </article>
+
+          <!-- VIDEOJUEGO 4 -->
+          <article class="tarjeta-minijuego juego-espacio">
+            <div class="minijuego-arte arte-espacio">
+              <span>🚀</span>
+              <span>⭐</span>
+              <span>🌙</span>
+              <span>✨</span>
+            </div>
+
+            <div class="minijuego-contenido">
+              <span class="chip-nivel">MISIÓN 04</span>
+              <h2>Misión espacial</h2>
+              <p>Extiende tus dedos para recoger estrellas y explorar el espacio.</p>
+              <button class="boton-jugar" data-iniciar-minijuego="espacio">
+                ¡Jugar ahora! →
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+
+      
       <section class="vista" id="vistaJuego">
-        <div class="cabecera-juego"><button class="boton-volver" id="volverEjercicios">← <span>Volver a los juegos</span></button><span class="chip-nivel" id="nivelEjercicio">BÁSICO</span></div>
+
+        <div class="cabecera-juego">
+          <button class="boton-volver" id="volverEjercicios">
+            ← <span>Volver</span>
+          </button>
+          <span class="chip-nivel" id="nivelEjercicio">BÁSICO</span>
+        </div>
+
         <div class="juego-layout">
+
+          <!-- Panel de cámara -->
           <div class="panel-camara">
-            <div class="panel-camara-cabecera"><div><span class="sobre-titulo">¡A JUGAR!</span><h2 id="tituloJuego">Abrir y cerrar la mano</h2></div><span class="estado-camara" id="estadoCamara"><i></i> CÁMARA INACTIVA</span></div>
+
+            <div class="panel-camara-cabecera">
+              <div>
+                <span class="sobre-titulo">¡A JUGAR!</span>
+                <h2 id="tituloJuego">Abrir y cerrar la mano</h2>
+              </div>
+
+              <span class="estado-camara" id="estadoCamara">
+                <i></i> CÁMARA INACTIVA
+              </span>
+            </div>
+
             <div class="marco-camara" id="marcoCamara">
               <video id="videoCamara" autoplay muted playsinline></video>
               <canvas id="canvasCamara"></canvas>
-              <div class="marcador-camara"><span></span> PON TU MANO AQUÍ</div>
-              <div class="mensaje-camara" id="mensajeCamara"><div class="icono-camara">◎</div><strong>¿Listo para jugar?</strong><p>Toca el botón y muestra tu mano.</p><button class="boton-principal boton-camara" id="activarCamara">¡Empezar a jugar! <span>▶</span></button></div>
+
+              <div class="marcador-camara">
+                <span></span> PON TU MANO AQUÍ
+              </div>
+
+              <div class="mensaje-camara" id="mensajeCamara">
+                <div class="icono-camara">◎</div>
+                <strong>¿Listo para jugar?</strong>
+                <p>Toca el botón y muestra tu mano.</p>
+                <button class="boton-principal boton-camara" id="activarCamara">
+                  ¡Empezar a jugar! <span>▶</span>
+                </button>
+              </div>
             </div>
-            <div class="barra-camara-pie"><span><i class="punto-verde"></i> Tu cámara solo funciona aquí</span><span>No guardamos tu video</span></div>
+
+            <div class="barra-camara-pie">
+              <span><i class="punto-verde"></i> Tu cámara solo funciona aquí</span>
+              <span>No guardamos tu video</span>
+            </div>
+
           </div>
+
+          <!-- Panel de instrucciones -->
           <aside class="panel-instrucciones">
-            <div class="sobre-titulo">¿CÓMO SE JUEGA?</div>
+
+            <div class="sobre-titulo">¿CÓMO SE JUEGA? MIRA Y COPIA 👀</div>
+
+            <div class="imagen-guia-movimiento">
+              <img
+                id="imagenGuiaMovimiento"
+                src="/static/assets/images/gesto01.png"
+                alt="Ejemplo del movimiento de la mano">
+            </div>
+
             <h3 id="nombreInstruccion">Abrir y cerrar la mano</h3>
-            <p id="descripcionEjercicio">Alterna suavemente entre abrir la palma y cerrar la mano.</p>
-            <div class="pasos-instruccion"><div class="paso"><span>01</span><p>¡Muestra tu mano a la cámara! 👋</p></div><div class="paso"><span>02</span><p id="pasoMovimiento">¡Imita el movimiento!</p></div><div class="paso"><span>03</span><p>Si te cansas, descansa. 😊</p></div></div>
-                        <button class="boton-escuchar" id="botonEscuchar" type="button">🔊 Escuchar</button>
-            <div class="marcador-progreso"><div><span>LLEVAS</span><strong id="repeticionesJuego">0 <small>/ 5</small></strong></div><div class="barra-progreso"><span id="barraRepeticiones"></span></div></div>
-            <div class="mensaje-estado" id="mensajeEstado" role="status" aria-live="polite">¡Toca el botón para empezar!</div>
-            <button class="boton-secundario ancho-completo" id="finalizarEjercicio" disabled>Terminar</button>
+
+            <p id="descripcionEjercicio">
+              Alterna suavemente entre abrir la palma y cerrar la mano.
+            </p>
+
+            <div class="pasos-instruccion">
+
+              <div class="paso">
+                <span>01</span>
+                <p>¡Muestra tu mano a la cámara! 👋</p>
+              </div>
+
+              <div class="paso">
+                <span>02</span>
+                <p id="pasoMovimiento">
+                  ¡Imita el movimiento!
+                </p>
+              </div>
+
+              <div class="paso">
+                <span>03</span>
+                <p>Si te cansas, descansa. 😊</p>
+              </div>
+
+            </div>
+
+            <button class="boton-escuchar" id="botonEscuchar" type="button">🔊 Escuchar</button>
+
+            <div class="marcador-progreso">
+              <div>
+                <span>LLEVAS</span>
+                <strong id="repeticionesJuego">0 <small>/ 5</small></strong>
+              </div>
+
+              <div class="barra-progreso">
+                <span id="barraRepeticiones"></span>
+              </div>
+            </div>
+
+            <div class="mensaje-estado" id="mensajeEstado" role="status" aria-live="polite">
+              ¡Toca el botón para empezar!
+            </div>
+
+            <button class="boton-secundario ancho-completo" id="finalizarEjercicio" disabled>
+              Terminar
+            </button>
+
           </aside>
+
+          <!-- Panel dinámico de los cuatro videojuegos -->
+          <div id="panelMinijuego" class="panel-minijuego" hidden>
+
+            <div class="minijuego-cabecera">
+              <span class="sobre-titulo">MISIÓN EN CURSO</span>
+
+              <h2 id="tituloMinijuego">
+                ¡Explota los globos!
+              </h2>
+
+              <p id="instruccionMinijuego">
+                Completa los movimientos para ganar.
+              </p>
+            </div>
+
+            <!-- Aquí se mostrarán globos, frutas, comida o estrellas -->
+            <div id="escenarioMinijuego" class="escenario-minijuego">
+            </div>
+
+            <div class="marcador-minijuego">
+              <span id="etiquetaPuntuacion">PROGRESO DE LA MISIÓN</span>
+              <strong id="puntuacionMinijuego">0 / 5</strong>
+            </div>
+
+            <p
+              id="mensajeMinijuego"
+              class="mensaje-minijuego"
+              aria-live="polite">
+              ¡Prepara tu mano y comienza!
+            </p>
+
+          </div>
+
         </div>
       </section>
+
 
       <section class="vista" id="vistaProgreso">
         <div class="titulo-vista"><div class="sobre-titulo">TUS LOGROS</div><h1>Mis logros</h1><p>Mira todo lo que has jugado.</p></div>
         <div class="estadisticas estadisticas-progreso"><article class="tarjeta-estadistica"><div class="estadistica-icono cian">◈</div><div><span class="estadistica-label">PARTIDAS</span><strong id="sesionesHistorial">0</strong><small>Veces que jugaste</small></div></article><article class="tarjeta-estadistica"><div class="estadistica-icono morado">✳</div><div><span class="estadistica-label">MOVIMIENTOS</span><strong id="repeticionesHistorial">0</strong><small>¡Bien hechos!</small></div></article><article class="tarjeta-estadistica"><div class="estadistica-icono verde">⌁</div><div><span class="estadistica-label">PUNTOS</span><strong id="puntosHistorial">0</strong><small>¡Sigue sumando!</small></div></article></div>
+        
+        <div class="progreso-ejercicios">
+          <div class="seccion-cabecera">
+            <div>
+              <div class="sobre-titulo">TUS LOGROS</div>
+              <h2>Mi avance por ejercicio</h2>
+              <p class="texto-secundario">Cada movimiento tiene su propio camino de progreso.</p>
+            </div>
+            <span class="contador-ejercicios">08 <small>MOVIMIENTOS</small></span>
+          </div>
+
+          <div id="listaProgresoEjercicios" class="rejilla-progreso">
+            <div class="historial-vacio">Cargando tu progreso...</div>
+          </div>
+        </div>
+        
         <div class="historial-panel"><div class="historial-cabecera"><div><div class="sobre-titulo">ÚLTIMAS PARTIDAS</div><h2>Lo último que jugaste</h2></div><span class="chip-local">GUARDADO EN ESTA COMPU</span></div><div id="listaHistorial" class="lista-historial"><div class="historial-vacio">¡Aún no has jugado! Elige un juego para empezar.</div></div></div>
       </section>
 
@@ -126,6 +370,7 @@
   <script src="/static/js/audio.js"></script>
   <script src="/static/js/progreso.js"></script>
   <script src="/static/js/juego.js"></script>
+  <script src="/static/js/videojuegos.js"></script>
   <script src="/static/js/app.js"></script>
 </body>
 </html>
