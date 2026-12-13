@@ -27,7 +27,7 @@ class Gesto02(EjercicioBase):
             self.fase = "buscar_posicion_inicial"
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="No se reconocen todos los puntos de la mano.",
+                mensaje="¡No veo bien tu mano! Ponla frente a la cámara. 🖐️",
                 repeticiones=self.repeticiones
             )
 
@@ -38,7 +38,7 @@ class Gesto02(EjercicioBase):
             self.fase = "buscar_posicion_inicial"
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="Ajusta la posición de la mano frente a la cámara.",
+                mensaje="¡Acomoda tu mano frente a la cámara! 📷",
                 repeticiones=self.repeticiones
             )
 
@@ -57,7 +57,7 @@ class Gesto02(EjercicioBase):
         except (TypeError, ValueError):
             return ResultadoEjercicio(
                 estado="INCORRECT",
-                mensaje="Los parámetros del ejercicio no son válidos.",
+                mensaje="¡Ups! Algo no salió bien. Avísale a un adulto.",
                 repeticiones=self.repeticiones,
                 metrica=round(separacion, 3)
             )
@@ -65,7 +65,7 @@ class Gesto02(EjercicioBase):
         if not 0 <= umbral_retorno < umbral_abduccion:
             return ResultadoEjercicio(
                 estado="INCORRECT",
-                mensaje="Revisa los umbrales de movimiento configurados.",
+                mensaje="¡Ups! Algo no salió bien. Avísale a un adulto.",
                 repeticiones=self.repeticiones,
                 metrica=round(separacion, 3)
             )
@@ -77,17 +77,17 @@ class Gesto02(EjercicioBase):
         if self.fase == "buscar_posicion_inicial":
             if separacion <= umbral_retorno:
                 self.fase = "esperando_abduccion"
-                mensaje = "Posición inicial detectada. Separa lateralmente el pulgar."
+                mensaje = "¡Listo! 👍 Abre tu pulgar como una puerta. 🚪"
             else:
-                mensaje = "Acerca el pulgar hacia la base del índice para iniciar."
+                mensaje = "¡Pega tu pulgar al lado de la mano para empezar! 👋"
 
         # Fase 2: detectar la separación lateral del pulgar.
         elif self.fase == "esperando_abduccion":
             if separacion >= umbral_abduccion:
                 self.fase = "esperando_retorno"
-                mensaje = "¡Bien! Ahora acerca suavemente el pulgar a su posición inicial."
+                mensaje = "¡Puerta abierta! 🚪 Ahora ciérrala despacito."
             else:
-                mensaje = "Separa lateralmente el pulgar de la palma."
+                mensaje = "¡Abre tu pulgar hacia un lado! 👍"
 
         # Fase 3: detectar el regreso a la posición inicial.
         elif self.fase == "esperando_retorno":
@@ -96,9 +96,9 @@ class Gesto02(EjercicioBase):
                 repeticion = True
                 self.fase = "esperando_abduccion"
                 estado = "SUCCESS"
-                mensaje = "¡Repetición completada! Vuelve a separar el pulgar."
+                mensaje = "¡Muy bien! 🌟 ¡Otra vez! Abre la puerta."
             else:
-                mensaje = "Regresa suavemente el pulgar hacia la palma."
+                mensaje = "¡Cierra la puerta despacito! Pulgar a la mano. 🚪"
 
         return ResultadoEjercicio(
             estado=estado,

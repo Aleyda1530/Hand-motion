@@ -55,7 +55,7 @@ class Gesto04(EjercicioBase):
             self.fase = "buscar_posicion_inicial"
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="No se reconocen todos los puntos de la mano.",
+                mensaje="¡No veo bien tu mano! Ponla frente a la cámara. 🖐️",
                 repeticiones=self.repeticiones,
             )
 
@@ -64,7 +64,7 @@ class Gesto04(EjercicioBase):
             self.fase = "buscar_posicion_inicial"
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="Ajusta la posición de la mano frente a la cámara.",
+                mensaje="¡Acomoda tu mano frente a la cámara! 📷",
                 repeticiones=self.repeticiones,
             )
 
@@ -81,7 +81,7 @@ class Gesto04(EjercicioBase):
         except (TypeError, ValueError):
             return ResultadoEjercicio(
                 estado="INCORRECT",
-                mensaje="Los parámetros del ejercicio no son válidos.",
+                mensaje="¡Ups! Algo no salió bien. Avísale a un adulto.",
                 repeticiones=self.repeticiones,
                 metrica=round(separacion, 3),
             )
@@ -89,7 +89,7 @@ class Gesto04(EjercicioBase):
         if not 0 <= umbral_union < umbral_separacion or not 0 <= angulo_extension <= 180:
             return ResultadoEjercicio(
                 estado="INCORRECT",
-                mensaje="Revisa los umbrales de movimiento configurados.",
+                mensaje="¡Ups! Algo no salió bien. Avísale a un adulto.",
                 repeticiones=self.repeticiones,
                 metrica=round(separacion, 3),
             )
@@ -102,7 +102,7 @@ class Gesto04(EjercicioBase):
         if not dedos_extendidos:
             return ResultadoEjercicio(
                 estado="INCORRECT",
-                mensaje="Mantén los dedos estirados mientras los separas y los juntas.",
+                mensaje="¡Deja tus dedos estiraditos! 🖐️",
                 repeticiones=self.repeticiones,
                 metrica=round(separacion, 3),
             )
@@ -114,17 +114,17 @@ class Gesto04(EjercicioBase):
         if self.fase == "buscar_posicion_inicial":
             if separacion <= umbral_union:
                 self.fase = "esperando_separacion"
-                mensaje = "Posición inicial detectada. Separa los dedos entre sí."
+                mensaje = "¡Listo! 🖐️ Ahora abre tus dedos como un abanico."
             else:
-                mensaje = "Junta los dedos estirados para iniciar."
+                mensaje = "¡Junta tus dedos estirados para empezar! 🤚"
 
         # Fase 2: detectar la separación de los dedos.
         elif self.fase == "esperando_separacion":
             if separacion >= umbral_separacion:
                 self.fase = "esperando_union"
-                mensaje = "¡Bien! Ahora vuelve a juntar los dedos."
+                mensaje = "¡Abanico abierto! 🪭 Ahora junta los dedos."
             else:
-                mensaje = "Separa un poco más los dedos, sin forzar."
+                mensaje = "¡Abre un poquito más tus dedos! 🖐️"
 
         # Fase 3: detectar el regreso a los dedos juntos.
         elif self.fase == "esperando_union":
@@ -133,9 +133,9 @@ class Gesto04(EjercicioBase):
                 repeticion = True
                 self.fase = "esperando_separacion"
                 estado = "SUCCESS"
-                mensaje = "¡Repetición completada! Vuelve a separar los dedos."
+                mensaje = "¡Muy bien! 🌟 ¡Otra vez! Abre el abanico."
             else:
-                mensaje = "Junta suavemente los dedos."
+                mensaje = "¡Junta tus dedos despacito! 🤚"
 
         return ResultadoEjercicio(
             estado=estado,
