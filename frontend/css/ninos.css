@@ -1,0 +1,292 @@
+/* ============================================================
+   Hand Motion – Modo para niños (5 años en adelante)
+   Este archivo se carga DESPUÉS de estilos.css y solo cambia
+   tamaños: letras y botones más grandes y fáciles de usar.
+   ============================================================ */
+
+/* ---------- Texto general ---------- */
+body { font-size: 18px; }
+
+/* Menú lateral */
+.menu-enlace { height: 60px; font-size: 20px; font-weight: 700; }
+.menu-icono { font-size: 26px; width: 30px; }
+.menu-etiqueta, .sobre-titulo { font-size: 13px; }
+.ayuda-mini strong { font-size: 17px; }
+.ayuda-mini p { font-size: 15px; }
+
+/* Barra superior */
+.saludo-superior { font-size: 14px; }
+.boton-icono { width: 48px; height: 48px; font-size: 22px; }
+
+/* ---------- Pantalla de inicio ---------- */
+.hero h1 { font-size: clamp(36px, 4.5vw, 56px); }
+.hero-contenido > p { font-size: 20px; max-width: 520px; }
+.seccion-cabecera h2, .historial-cabecera h2 { font-size: 28px; }
+.enlace-simple { font-size: 17px; }
+
+/* ---------- Botones grandes ---------- */
+.boton-principal { font-size: 20px; padding: 18px 26px; border-radius: 16px; }
+.boton-secundario { font-size: 18px; padding: 16px 18px; border-radius: 14px; }
+.boton-volver { font-size: 18px; font-weight: 700; }
+
+/* ---------- Tarjetas de ejercicios ---------- */
+.tarjeta-ejercicio { min-height: 220px; padding: 22px; border-radius: 20px; }
+.rejilla-completa .tarjeta-ejercicio { min-height: 240px; }
+.ejercicio-numero { font-size: 14px; }
+.ejercicio-ilustracion { width: 64px; height: 64px; font-size: 32px; border-radius: 18px; }
+.tarjeta-ejercicio h3 { font-size: 21px; margin-top: 34px; }
+.tarjeta-ejercicio p { font-size: 16px; }
+.chip-nivel, .chip-estado { font-size: 13px; padding: 7px 11px; }
+.flecha-ejercicio { font-size: 24px; }
+
+/* Títulos de cada pantalla */
+.titulo-vista h1 { font-size: 42px; }
+.texto-secundario, .titulo-vista > p { font-size: 18px; }
+
+/* ---------- Pantalla del juego ---------- */
+.panel-camara-cabecera h2 { font-size: 28px; }
+.estado-camara { font-size: 13px; }
+.marcador-camara { font-size: 12px; }
+.mensaje-camara strong { font-size: 24px; }
+.mensaje-camara p { font-size: 18px; }
+.boton-camara { font-size: 22px; padding: 18px 28px; }
+.barra-camara-pie { font-size: 14px; }
+
+/* Guía del movimiento */
+.panel-instrucciones h3 { font-size: 28px; }
+.panel-instrucciones > p { font-size: 18px; }
+.paso span { font-size: 16px; }
+.paso p { font-size: 18px; line-height: 1.5; }
+
+/* Contador y mensajes */
+.marcador-progreso > div:first-child span { font-size: 14px; }
+.marcador-progreso strong { font-size: 30px; }
+.marcador-progreso strong small { font-size: 18px; }
+.barra-progreso { height: 14px; }
+.mensaje-estado { font-size: 20px; font-weight: 700; min-height: 70px; padding: 16px; border-radius: 14px; }
+
+/* ---------- Mi progreso ---------- */
+.estadistica-label { font-size: 13px; }
+.tarjeta-estadistica strong { font-size: 34px; }
+.tarjeta-estadistica small { font-size: 14px; }
+.fila-historial strong { font-size: 17px; }
+.fila-historial small { font-size: 14px; }
+.historial-puntos { font-size: 18px; }
+.historial-vacio { font-size: 17px; }
+
+/* Pie de página */
+.pie-pagina, .version, .hero-pie { font-size: 12px; }
+
+/* Botones: texto y flecha en la misma línea */
+.boton-principal { display: inline-flex; align-items: center; gap: 14px; white-space: nowrap; }
+.boton-principal span { margin-left: 0; }
+
+/* ---------- Estrellas en vez de "1 / 5" ---------- */
+.barra-progreso { display: none; }
+.marcador-progreso strong { display: flex; gap: 8px; }
+#repeticionesJuego .estrella {
+  display: inline-block;
+  font-size: 42px;
+  line-height: 1;
+  color: #34404f;                 /* estrella vacía (gris) */
+  transition: color .3s;
+}
+#repeticionesJuego .estrella.llena {
+  color: #ffd23f;                 /* estrella lograda (dorada) */
+  text-shadow: 0 0 14px rgba(255, 210, 63, .7);
+}
+#repeticionesJuego .estrella.nueva { animation: estrella-pop .7s ease-out; }
+#repeticionesJuego.completo .estrella { animation: estrella-brillo 1.2s ease-in-out infinite alternate; }
+
+@keyframes estrella-pop {
+  0%   { transform: scale(.2) rotate(-40deg); }
+  60%  { transform: scale(1.6) rotate(12deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes estrella-brillo {
+  from { transform: scale(1);    text-shadow: 0 0 10px rgba(255, 210, 63, .5); }
+  to   { transform: scale(1.15); text-shadow: 0 0 24px rgba(255, 210, 63, 1); }
+}
+
+/* ---------- Celebración suave al lograr una repetición ---------- */
+#marcoCamara .celebracion {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;           /* no bloquea clics */
+  overflow: hidden;
+}
+#marcoCamara .celebracion-texto {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 800 24px Manrope, sans-serif;
+  color: #ffffff;
+  background: rgba(85, 217, 208, .35);
+  border: 1px solid rgba(255, 255, 255, .35);
+  padding: 8px 22px;
+  border-radius: 999px;
+  white-space: nowrap;
+  animation: celebracion-texto 1.6s ease-out forwards;
+}
+#marcoCamara .celebracion.final .celebracion-texto {
+  font-size: 30px;
+  background: rgba(255, 210, 63, .4);
+  animation-duration: 3s;
+}
+#marcoCamara .confeti {
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  opacity: .85;
+  animation: confeti-cae 1.6s ease-in forwards;
+}
+#marcoCamara .celebracion.final .confeti { animation-duration: 2.6s; }
+
+@keyframes celebracion-texto {
+  0%   { transform: translateX(-50%) translateY(-8px); opacity: 0; }
+  15%  { transform: translateX(-50%) translateY(0);    opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes confeti-cae {
+  0%   { transform: translateY(0) rotate(0);                opacity: .9; }
+  100% { transform: translateY(380px) rotate(var(--giro));  opacity: 0; }
+}
+
+/* ---------- Botón para escuchar la instrucción ---------- */
+#botonEscuchar {
+  margin: 16px 0 6px;
+  border: 2px solid var(--cian);
+  background: rgba(85, 217, 208, .1);
+  color: var(--cian);
+  font: 700 18px Manrope, sans-serif;
+  padding: 12px 20px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+#botonEscuchar:hover { background: rgba(85, 217, 208, .22); transform: scale(1.04); }
+/* ---------- Niveles de los videojuegos ---------- */
+.niveles-juego { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.nivel-juego {
+  font: 700 14px Manrope, sans-serif;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 210, 63, .5);
+  background: rgba(255, 210, 63, .12);
+  color: #ffe27a;
+  cursor: pointer;
+  transition: .2s;
+}
+.nivel-juego:hover { transform: scale(1.06); background: rgba(255, 210, 63, .25); }
+.nivel-juego.bloqueado {
+  border-color: rgba(255, 255, 255, .15);
+  background: rgba(255, 255, 255, .05);
+  color: #7d8796;
+  cursor: not-allowed;
+  transform: none;
+}
+.panel-minijuego .boton-siguiente-nivel { display: block; margin: 14px auto 0; font-size: 18px; }
+
+/* ---------- Videojuegos encima de la cámara: el niño se ve jugando ---------- */
+.juego-layout.juego-en-camara {
+  grid-template-columns: minmax(0, 1.65fr) minmax(240px, .65fr) !important;
+}
+/* Se usan dos id (#vistaJuego y #marcoCamara) para ganarle a la regla que achica la cámara. */
+#vistaJuego .juego-layout.juego-en-camara #marcoCamara {
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 4 / 3 !important;
+  max-height: 620px;
+}
+.juego-en-camara .panel-camara-cabecera h2 { font-size: 26px !important; }
+
+/* El escenario cubre todo el video y deja ver al niño. */
+.juego-en-camara #marcoCamara .escenario-minijuego {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 4;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: linear-gradient(180deg, rgba(105, 200, 245, .18), transparent 40%) !important;
+  pointer-events: none;
+}
+.juego-en-camara #marcoCamara .texto-escena { font-size: 18px; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); }
+.juego-en-camara #marcoCamara .objeto-dinamico,
+.juego-en-camara #marcoCamara .pez-personaje,
+.juego-en-camara #marcoCamara .canasta-frutas,
+.juego-en-camara #marcoCamara .cohete-personaje { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .55)); }
+
+/* Antes de encender la cámara, el juego se ve tenue detrás del botón. */
+.juego-en-camara #marcoCamara:not(.en-vivo) .escenario-minijuego { opacity: .35; }
+
+/* Panel de la misión más compacto, a la derecha. */
+.juego-en-camara #panelMinijuego { padding: 20px !important; }
+.juego-en-camara #panelMinijuego .minijuego-cabecera h2 { font-size: 26px; }
+
+/* ---------- La mano del niño dentro del videojuego ---------- */
+.juego-en-camara #marcoCamara .escenario-minijuego { container-type: size; }
+
+/* Los objetos caen por toda la altura de la cámara (cqh = alto del escenario). */
+.juego-en-camara #marcoCamara .objeto-dinamico:not(.objeto-en-accion) {
+  animation-name: caer-en-camara !important;
+}
+@keyframes caer-en-camara {
+  0%   { transform: translateY(-20px) rotate(-10deg); opacity: 0; }
+  8%   { opacity: 1; }
+  100% { transform: translateY(calc(100cqh + 60px)) rotate(10deg); opacity: 1; }
+}
+
+/* Círculo que sigue a la mano. */
+.cursor-mano {
+  position: absolute;
+  z-index: 9;
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -35px;       /* centrado en la palma */
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, .85);
+  background: rgba(85, 217, 208, .18);
+  box-shadow: 0 0 18px rgba(85, 217, 208, .6);
+  opacity: 0;
+  transition: left .12s linear, top .12s linear, opacity .2s, transform .2s;
+  pointer-events: none;
+}
+.cursor-mano.visible { opacity: 1; }
+.cursor-mano.tocando {
+  border-color: #ffd23f;
+  background: rgba(255, 210, 63, .22);
+  box-shadow: 0 0 24px rgba(255, 210, 63, .8);
+  transform: scale(1.15);
+}
+
+/* El objeto que está al alcance de la mano se marca con un aro dorado. */
+.objeto-cerca {
+  filter: drop-shadow(0 0 10px #ffd23f) drop-shadow(0 0 4px #ffd23f) !important;
+}
+
+/* "¡POP!" o "+1" justo donde ocurrió la acción. */
+.texto-accion {
+  position: absolute;
+  z-index: 10;
+  transform: translate(-50%, -50%);
+  font: 900 30px Manrope, sans-serif;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
+  pointer-events: none;
+  animation: texto-accion .8s ease-out forwards;
+}
+@keyframes texto-accion {
+  0%   { transform: translate(-50%, -50%) scale(.6); opacity: 0; }
+  25%  { transform: translate(-50%, -80%) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, -160%) scale(1); opacity: 0; }
+}

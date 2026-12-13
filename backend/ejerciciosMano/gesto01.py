@@ -18,7 +18,7 @@ class Gesto01(EjercicioBase):
 
     def evaluar(self, landmarks, calibracion=None, config=None):
         if not landmarks or len(landmarks) != 21:
-            return ResultadoEjercicio(mensaje="No se reconocen todos los puntos de la mano.", repeticiones=self.repeticiones)
+            return ResultadoEjercicio(mensaje="¡No veo bien tu mano! Ponla frente a la cámara. 🖐️", repeticiones=self.repeticiones)
 
         # Se revisa la flexión de los cuatro dedos largos usando sus articulaciones.
         bases_dedos = (5, 9, 13, 17)
@@ -34,20 +34,20 @@ class Gesto01(EjercicioBase):
 
         if mano_cerrada:
             self.posicion_anterior = "cerrada"
-            mensaje = "¡Bien! Ahora abre la mano suavemente."
+            mensaje = "¡Puño! ✊ Ahora abre tu mano como una flor. 🌸"
             estado = "IN_PROGRESS"
         elif mano_abierta:
             if self.posicion_anterior == "cerrada":
                 self.repeticiones += 1
                 repeticion = True
                 estado = "SUCCESS"
-                mensaje = "¡Repetición completada! Vuelve a cerrar la mano."
+                mensaje = "¡Muy bien! 🌟 ¡Otra vez! Cierra tu mano."
             else:
                 estado = "IN_PROGRESS"
-                mensaje = "Mantén la mano abierta y continúa a tu ritmo."
+                mensaje = "¡Mano abierta! 🖐️ Ahora haz un puñito."
             self.posicion_anterior = "abierta"
         else:
             estado = "IN_PROGRESS"
-            mensaje = "Realiza el movimiento sin forzar los dedos."
+            mensaje = "¡Abre y cierra tu mano despacito! 🐢"
 
         return ResultadoEjercicio(estado, mensaje, repeticion, self.repeticiones, float(dedos_extendidos))

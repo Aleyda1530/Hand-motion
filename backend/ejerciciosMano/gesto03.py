@@ -114,7 +114,7 @@ class Gesto03(EjercicioBase):
             self._reiniciar_seguimiento()
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="No se reconocen todos los puntos de la mano.",
+                mensaje="¡No veo bien tu mano! Ponla frente a la cámara. 🖐️",
                 repeticiones=self.repeticiones,
             )
 
@@ -123,7 +123,7 @@ class Gesto03(EjercicioBase):
             self._reiniciar_seguimiento()
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="Ajusta la posición de la mano frente a la cámara.",
+                mensaje="¡Acomoda tu mano frente a la cámara! 📷",
                 repeticiones=self.repeticiones,
             )
 
@@ -133,7 +133,7 @@ class Gesto03(EjercicioBase):
         except (TypeError, ValueError):
             return ResultadoEjercicio(
                 estado="INCORRECT",
-                mensaje="Revisa los umbrales de movimiento configurados.",
+                mensaje="¡Ups! Algo no salió bien. Avísale a un adulto.",
                 repeticiones=self.repeticiones,
             )
 
@@ -148,9 +148,9 @@ class Gesto03(EjercicioBase):
         if self.fase == "buscar_posicion_inicial":
             if mano_cerrada:
                 self.fase = "esperando_extension"
-                mensaje = "Posición inicial detectada. Extiende un solo dedo, el que prefieras."
+                mensaje = "¡Listo! ✊ Ahora saca un solo dedito, el que quieras. ☝️"
             else:
-                mensaje = "Cierra suavemente la mano para comenzar."
+                mensaje = "¡Haz un puñito para empezar! ✊"
 
         # Fase 2: detectar y sostener la extensión de un único dedo.
         elif self.fase == "esperando_extension":
@@ -158,7 +158,7 @@ class Gesto03(EjercicioBase):
                 self.dedo_activo = None
                 self.fotogramas_sostenidos = 0
                 estado = "INCORRECT"
-                mensaje = "Extiende solo un dedo; mantén los demás flexionados."
+                mensaje = "¡Saca solo un dedito! Los demás, escondidos. ☝️"
             elif len(extendidos) == 1:
                 dedo = extendidos[0]
                 if dedo != self.dedo_activo:
@@ -168,13 +168,13 @@ class Gesto03(EjercicioBase):
                 estado = "HOLD"
                 if self.fotogramas_sostenidos >= umbrales["fotogramas_sostener"]:
                     self.fase = "esperando_retorno"
-                    mensaje = f"¡Bien! Ahora flexiona el dedo {dedo} para volver a cerrar la mano."
+                    mensaje = f"¡Hola, dedo {dedo}! 👋 Ahora escóndelo otra vez."
                 else:
-                    mensaje = f"Mantén extendido el dedo {dedo}."
+                    mensaje = f"¡Deja estirado el dedo {dedo}! ☝️"
             else:
                 self.dedo_activo = None
                 self.fotogramas_sostenidos = 0
-                mensaje = "Extiende un dedo manteniendo los demás flexionados."
+                mensaje = "¡Saca un dedito y esconde los demás! ☝️"
 
         # Fase 3: detectar el regreso a la mano cerrada.
         elif self.fase == "esperando_retorno":
@@ -182,17 +182,17 @@ class Gesto03(EjercicioBase):
             if otros_extendidos:
                 self._reiniciar_seguimiento()
                 estado = "INCORRECT"
-                mensaje = "Se extendió más de un dedo. Cierra la mano y vuelve a intentarlo."
+                mensaje = "¡Uy, salieron varios dedos! 😄 Haz un puñito y prueba otra vez."
             elif mano_cerrada:
                 self.repeticiones += 1
                 repeticion = True
                 estado = "SUCCESS"
-                mensaje = f"¡Repetición completada con el dedo {self.dedo_activo}! Extiende otro dedo."
+                mensaje = f"¡Muy bien, dedo {self.dedo_activo}! 🌟 Ahora saca otro dedito."
                 self.fase = "esperando_extension"
                 self.dedo_activo = None
                 self.fotogramas_sostenidos = 0
             else:
-                mensaje = f"Flexiona el dedo {self.dedo_activo} hasta cerrar la mano."
+                mensaje = f"¡Esconde el dedo {self.dedo_activo} para cerrar la mano! ✊"
 
         return ResultadoEjercicio(
             estado=estado,

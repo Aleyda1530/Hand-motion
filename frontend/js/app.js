@@ -17,7 +17,7 @@
       id: "gesto01",
       numero: "01",
       nombre: "Abrir y cerrar la mano",
-      descripcion: "Alterna entre abrir la palma y cerrar la mano.",
+      descripcion: "Tu mano es una flor que se abre y se cierra. 🌸",
       nivel: "Básico",
       disponible: true,
       simbolo: "✋",
@@ -26,7 +26,7 @@
       id: "gesto02",
       numero: "02",
       nombre: "Abducción y aducción del pulgar",
-      descripcion: "Separa lateralmente el pulgar de la palma y vuelve a acercarlo.",
+      descripcion: "Tu pulgar es una puerta que se abre. 🚪",
       nivel: "Básico",
       disponible: true,
       simbolo: "↔",
@@ -35,7 +35,7 @@
       id: "gesto03",
       numero: "03",
       nombre: "Extensión individual de dedos",
-      descripcion: "Extiende un dedo a la vez.",
+      descripcion: "Cada dedito sale a saludar. 👋",
       nivel: "Intermedio",
       disponible: true,
       simbolo: "☝",
@@ -44,7 +44,7 @@
       id: "gesto04",
       numero: "04",
       nombre: "Separación y unión de dedos",
-      descripcion: "Separa los dedos y vuelve a juntarlos.",
+      descripcion: "Tus dedos se abren como un abanico. 🖐️",
       nivel: "Intermedio",
       disponible: true,
       simbolo: "✣",
@@ -53,7 +53,7 @@
       id: "gesto05",
       numero: "05",
       nombre: "Pinza pulgar–índice",
-      descripcion: "Junta las puntas del pulgar y del índice.",
+      descripcion: "Tus dedos son las pinzas de un cangrejo. 🦀",
       nivel: "Intermedio",
       disponible: true,
       simbolo: "◇",
@@ -62,7 +62,7 @@
       id: "gesto06",
       numero: "06",
       nombre: "Flexión y extensión de dedos",
-      descripcion: "Realiza flexiones suaves y controladas.",
+      descripcion: "Tus dedos son un gusanito que se estira. 🐛",
       nivel: "Intermedio",
       disponible: true,
       simbolo: "↕",
@@ -71,7 +71,7 @@
       id: "gesto07",
       numero: "07",
       nombre: "Flexión y extensión de muñeca",
-      descripcion: "Inclina la muñeca dentro de un rango cómodo.",
+      descripcion: "Tu muñeca se mueve como una ola. 🌊",
       nivel: "Avanzado",
       disponible: true,
       simbolo: "⌁",
@@ -80,12 +80,19 @@
       id: "gesto08",
       numero: "08",
       nombre: "Agarre y liberación",
-      descripcion: "Simula un agarre suave y relaja la mano.",
+      descripcion: "Atrapa una pelota invisible. ⚽",
       nivel: "Avanzado",
       disponible: true,
       simbolo: "◎",
     },
   ];
+
+  // Nivel en palabras de niño.
+  const nivelesNinos = {
+    "Básico": "Fácil ⭐",
+    "Intermedio": "Medio ⭐⭐",
+    "Avanzado": "Difícil ⭐⭐⭐",
+  };
 
   // Asociación de cada videojuego con su ejercicio.
   const videojuegos = {
@@ -158,6 +165,11 @@
 
     vistaActual = nombre;
 
+    // Actualizar los candados de nivel al abrir Videojuegos.
+    if (nombre === "juegos") {
+      pintarNiveles();
+    }
+
     // Actualizar el historial cuando se abre Mi progreso.
     if (nombre === "progreso") {
       actualizarProgreso();
@@ -199,7 +211,7 @@
         <p>${ejercicio.descripcion}</p>
 
         <div class="tarjeta-ejercicio-pie">
-          <span class="chip-nivel">${ejercicio.nivel}</span>
+          <span class="chip-nivel">${nivelesNinos[ejercicio.nivel] || ejercicio.nivel}</span>
           <span class="flecha-ejercicio">↗</span>
         </div>
 
@@ -254,7 +266,7 @@
      ABRIR UN VIDEOJUEGO
   ================================= */
 
-  function abrirVideojuego(id) {
+  function abrirVideojuego(id, nivel) {
 
     const ejercicioId = videojuegos[id];
 
@@ -276,7 +288,7 @@
 
     cambiarVista("juego");
 
-    window.HandMotionVideojuegos.iniciar(id, ejercicio);
+    window.HandMotionVideojuegos.iniciar(id, ejercicio, nivel);
   }
 
 
@@ -333,6 +345,51 @@
 
     });
 
+  });
+
+
+  /* ================================
+     NIVELES DE LOS VIDEOJUEGOS
+  ================================= */
+
+  // Dibuja los botones de nivel (⭐, ⭐⭐, ⭐⭐⭐ o 🔒) en cada tarjeta de videojuego.
+  function pintarNiveles() {
+    const modulo = window.HandMotionVideojuegos;
+    if (!modulo || !modulo.NIVELES) return;
+
+    document.querySelectorAll(".tarjeta-minijuego").forEach((tarjeta) => {
+      const boton = tarjeta.querySelector("[data-iniciar-minijuego]");
+      if (!boton) return;
+
+      const id = boton.dataset.iniciarMinijuego;
+      const maximo = modulo.nivelDesbloqueado(id);
+
+      let fila = tarjeta.querySelector(".niveles-juego");
+      if (!fila) {
+        fila = document.createElement("div");
+        fila.className = "niveles-juego";
+        boton.insertAdjacentElement("beforebegin", fila);
+      }
+
+      fila.innerHTML = modulo.NIVELES.map((nivel) => {
+        const abierto = nivel.numero <= maximo;
+        return `<button class="nivel-juego ${abierto ? "" : "bloqueado"}"
+          data-juego="${id}" data-nivel="${nivel.numero}"
+          ${abierto ? "" : "disabled"} title="${nivel.meta} movimientos">
+          ${abierto ? "⭐".repeat(nivel.numero) : "🔒"} Nivel ${nivel.numero}
+        </button>`;
+      }).join("");
+
+      boton.textContent = `¡Jugar nivel ${maximo}! →`;
+    });
+  }
+
+  // Al tocar un nivel desbloqueado, empezar ese nivel.
+  document.addEventListener("click", (evento) => {
+    const botonNivel = evento.target.closest("[data-juego][data-nivel]");
+    if (botonNivel && !botonNivel.disabled) {
+      abrirVideojuego(botonNivel.dataset.juego, Number(botonNivel.dataset.nivel));
+    }
   });
 
 
@@ -399,6 +456,9 @@
     }
 
   });
+
+  // Dibujar los niveles de los videojuegos.
+  pintarNiveles();
 
   // Cargar el progreso inicial.
   actualizarProgreso();

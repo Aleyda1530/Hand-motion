@@ -38,7 +38,7 @@ class Gesto07(EjercicioBase):
         if not landmarks or len(landmarks) != 21:
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="No se reconocen todos los puntos de la mano.",
+                mensaje="¡No veo bien tu mano! Ponla frente a la cámara. 🖐️",
                 repeticiones=self.repeticiones,
             )
 
@@ -46,7 +46,7 @@ class Gesto07(EjercicioBase):
         if any(index >= len(landmarks) or not self._visible(landmarks[index]) for index in indices):
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="Mantén visible la muñeca y los nudillos.",
+                mensaje="¡Que se vea tu muñeca en la cámara! 📷",
                 repeticiones=self.repeticiones,
             )
 
@@ -69,7 +69,7 @@ class Gesto07(EjercicioBase):
         if desplazamiento > desplazamiento_maximo:
             return ResultadoEjercicio(
                 estado="INCORRECT",
-                mensaje="Mantén el antebrazo estable y realiza solo el giro de la muñeca.",
+                mensaje="¡Deja quieto tu brazo y mueve solo la muñeca! 👋",
                 repeticiones=self.repeticiones,
                 metrica=round(desplazamiento, 3),
             )
@@ -80,7 +80,7 @@ class Gesto07(EjercicioBase):
         if longitud <= 1e-6:
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="Ajusta la posición de la mano.",
+                mensaje="¡Acomoda tu mano frente a la cámara! 📷",
                 repeticiones=self.repeticiones,
             )
 
@@ -100,23 +100,23 @@ class Gesto07(EjercicioBase):
         if posicion in ("flexion", "extension"):
             if self.posicion_anterior == "neutra" or self.posicion_anterior is None:
                 estado = "IN_PROGRESS"
-                mensaje = "Sostén suavemente el movimiento alcanzado."
+                mensaje = "¡Muy bien! Quédate así un ratito. ⏳"
             elif posicion == "flexion" and self.posicion_anterior == "extension":
                 self.repeticiones += 1
                 repeticion = True
                 estado = "SUCCESS"
-                mensaje = "¡Repetición completada! Regresa a la posición inicial."
+                mensaje = "¡Muy bien! 🌟 Vuelve la mano al centro."
             elif posicion == "extension" and self.posicion_anterior == "flexion":
                 self.repeticiones += 1
                 repeticion = True
                 estado = "SUCCESS"
-                mensaje = "¡Repetición completada! Regresa a la posición inicial."
+                mensaje = "¡Muy bien! 🌟 Vuelve la mano al centro."
             else:
                 estado = "HOLD"
-                mensaje = "Mantén la muñeca dentro del rango cómodo."
+                mensaje = "¡Despacito, sin forzar! 🐢"
         else:
             estado = "IN_PROGRESS"
-            mensaje = "Lleva la muñeca hacia delante y después hacia atrás."
+            mensaje = "¡Mueve tu mano hacia adelante y hacia atrás, como saludando! 👋"
 
         self.posicion_anterior = posicion
         return ResultadoEjercicio(

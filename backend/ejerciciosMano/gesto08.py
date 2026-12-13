@@ -28,7 +28,7 @@ class Gesto08(EjercicioBase):
         if not landmarks or len(landmarks) != 21:
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="No se reconocen todos los puntos de la mano.",
+                mensaje="¡No veo bien tu mano! Ponla frente a la cámara. 🖐️",
                 repeticiones=self.repeticiones,
             )
 
@@ -36,13 +36,13 @@ class Gesto08(EjercicioBase):
         if any(index >= len(landmarks) for index in indices):
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="Mantén visibles el pulgar y los cuatro dedos.",
+                mensaje="¡Que se vean todos tus dedos en la cámara! 🖐️",
                 repeticiones=self.repeticiones,
             )
         if any(len(landmarks[index]) > 3 and float(landmarks[index][3]) < 0.5 for index in indices):
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="Mantén visibles el pulgar y los cuatro dedos.",
+                mensaje="¡Que se vean todos tus dedos en la cámara! 🖐️",
                 repeticiones=self.repeticiones,
             )
 
@@ -50,7 +50,7 @@ class Gesto08(EjercicioBase):
         if ancho_palma <= 1e-6:
             return ResultadoEjercicio(
                 estado="NOT_DETECTED",
-                mensaje="Ajusta la posición de la mano.",
+                mensaje="¡Acomoda tu mano frente a la cámara! 📷",
                 repeticiones=self.repeticiones,
             )
 
@@ -70,21 +70,21 @@ class Gesto08(EjercicioBase):
         if apertura <= limite_agarrado:
             estado_apertura = "agarrada"
             estado = "HOLD"
-            mensaje = "Agarre detectado. Mantén suavemente y después abre la mano."
+            mensaje = "¡Atrapaste la pelota! ⚽ Ahora suéltala abriendo la mano."
         elif apertura >= limite_abierto:
             if self.estado_apertura == "agarrada":
                 self.repeticiones += 1
                 repeticion = True
                 estado = "SUCCESS"
-                mensaje = "¡Repetición completada! Relájate y vuelve a agarrar."
+                mensaje = "¡Muy bien! 🌟 ¡Otra vez! Atrapa la pelota."
             else:
                 estado = "IN_PROGRESS"
-                mensaje = "Mano abierta. Cierra los dedos para simular el agarre."
+                mensaje = "¡Mano abierta! 🖐️ Cierra tus dedos para atrapar la pelota."
             estado_apertura = "abierta"
         else:
             estado_apertura = "transicion"
             estado = "IN_PROGRESS"
-            mensaje = "Continúa el movimiento con suavidad."
+            mensaje = "¡Sigue despacito! 🐢"
 
         self.estado_apertura = estado_apertura
         return ResultadoEjercicio(
