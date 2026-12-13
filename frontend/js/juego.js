@@ -20,6 +20,7 @@ window.HandMotionJuego = (() => {
   let puntos = 0;
   let inicioSesion = 0;
   let callbackMinijuego = null;
+  let callbackManoMinijuego = null;   // recibe la posición de la mano en los videojuegos
 
   let objetivo = 5;   // los videojuegos lo cambian según su nivel
   const alias = "Invitado";
@@ -73,7 +74,10 @@ window.HandMotionJuego = (() => {
 
   function leerInstruccion() {
     if (!ejercicioActual) return;
-    hablar(`${ejercicioActual.nombre}. ${pasosMovimiento[ejercicioActual.id] || "¡Imita el movimiento!"}`);
+    const instruccion = ejercicioActual.instruccionVoz
+      || pasosMovimiento[ejercicioActual.id]
+      || "¡Imita el movimiento!";
+    hablar(`${ejercicioActual.nombre}. ${instruccion}`);
   }
 
   async function reiniciarDetector(ejercicioId) {
@@ -92,6 +96,7 @@ window.HandMotionJuego = (() => {
     // Los videojuegos conservan su función de respuesta.
     if (!ejercicio.modoMinijuego) {
       callbackMinijuego = null;
+      callbackManoMinijuego = null;
     }
 
     ejercicioActual = ejercicio;
@@ -119,8 +124,10 @@ window.HandMotionJuego = (() => {
       imagenGuia.alt = `Ejemplo del movimiento: ${ejercicio.nombre}`;
     }
 
-    document.getElementById("nivelEjercicio").textContent =
-      nivelesNinos[ejercicio.nivel] || ejercicio.nivel.toUpperCase();
+    // En los videojuegos se muestra su nivel (1, 2 o 3); en los ejercicios, su dificultad.
+    document.getElementById("nivelEjercicio").textContent = ejercicio.nivelJuego
+      ? `NIVEL ${ejercicio.nivelJuego} ${"⭐".repeat(ejercicio.nivelJuego)}`
+      : nivelesNinos[ejercicio.nivel] || ejercicio.nivel.toUpperCase();
 
     document.getElementById("pasoMovimiento").textContent =
       pasosMovimiento[ejercicio.id] ||
@@ -130,8 +137,9 @@ window.HandMotionJuego = (() => {
     leerInstruccion();
   }
 
-  async function iniciarMinijuego(ejercicio, callback) {
+  async function iniciarMinijuego(ejercicio, callback, alMoverMano) {
     callbackMinijuego = typeof callback === "function" ? callback : null;
+    callbackManoMinijuego = typeof alMoverMano === "function" ? alMoverMano : null;
 
     await iniciar({
       ...ejercicio,
@@ -232,31 +240,42 @@ window.HandMotionJuego = (() => {
     if (!datos.mano_detectada) {
       mensaje.textContent = "¿Dónde está tu mano? 👀";
       borrarDibujo();
+      callbackManoMinijuego?.(null);
       return;
     }
 
-    dibujarLandmarks(datos.landmarks || []);
+    const puntosMano = datos.landmarks || [];
+    dibujarLandmarks(puntosMano);
+
+    // En los videojuegos: enviar la posición de la palma (punto 9).
+    // El video se ve como espejo, por eso x = 1 - x.
+    if (callbackManoMinijuego) {
+      callbackManoMinijuego(puntosMano.length === 21
+        ? { x: 1 - puntosMano[9][0], y: puntosMano[9][1] }
+        : null);
+    }
 
     const resultado = datos.resultado;
     mensaje.textContent = resultado.mensaje;
 
     if (resultado.repeticion_completada) {
+
+      // En los videojuegos, el movimiento solo cuenta si la mano estaba
+      // cerca de un globo, fruta, estrella o del pececito.
+      if (callbackMinijuego) {
+        const sirvio = callbackMinijuego({ repeticiones, puntos, objetivo });
+        if (!sirvio) return;
+      }
+
       repeticiones++;
       intentos++;
       puntos += 10;
 
       actualizarMarcador(true);
-      window.HandMotionAudio?.acierto();
-      celebrar(repeticiones >= objetivo);
-
-      // Enviar cada movimiento correcto al videojuego activo.
-      if (callbackMinijuego) {
-        callbackMinijuego({
-          repeticiones,
-          puntos,
-          objetivo,
-        });
+      if (!ejercicioActual.modoMinijuego) {
+        window.HandMotionAudio?.acierto();   // los videojuegos tienen sus propios sonidos
       }
+      celebrar(repeticiones >= objetivo);
 
       if (repeticiones >= objetivo) {
         terminar(true);
@@ -328,21 +347,21 @@ window.HandMotionJuego = (() => {
   }
 
   // Celebración sobre la cámara: mensaje grande y lluvia de confeti.
-  const frasesExito = ["¡Muy bien! 🌟", "¡Genial! 🎉", "¡Eres un crack! 💪", "¡Súper! 🚀", "¡Excelente! 👏"];
-  const piezasConfeti = ["🎉", "⭐", "✨", "🌟", "🎈"];
+  const frasesExito = ["¡Muy bien!", "¡Genial!", "¡Súper!", "¡Excelente!", "¡Bien hecho!"];
+  const coloresConfeti = ["#55d9d0", "#a99af7", "#ffd23f", "#ff8fab", "#8ad9b1"];
 
   function celebrar(final = false) {
     const capa = document.createElement("div");
     capa.className = final ? "celebracion final" : "celebracion";
-    const texto = final ? "¡LO LOGRASTE! 🏆" : frasesExito[Math.floor(Math.random() * frasesExito.length)];
-    const cantidad = final ? 28 : 12;
+    const texto = final ? "¡Lo lograste!" : frasesExito[Math.floor(Math.random() * frasesExito.length)];
+    const cantidad = final ? 24 : 10;
     let confeti = "";
     for (let i = 0; i < cantidad; i++) {
-      const pieza = piezasConfeti[i % piezasConfeti.length];
+      const color = coloresConfeti[i % coloresConfeti.length];
       const izquierda = Math.random() * 95;
       const retraso = Math.random() * 0.4;
       const giro = Math.round(Math.random() * 360);
-      confeti += `<span class="confeti" style="left:${izquierda}%; animation-delay:${retraso}s; --giro:${giro}deg">${pieza}</span>`;
+      confeti += `<span class="confeti" style="left:${izquierda}%; animation-delay:${retraso}s; --giro:${giro}deg; background:${color}"></span>`;
     }
     capa.innerHTML = `<div class="celebracion-texto">${texto}</div>${confeti}`;
     marco.appendChild(capa);
@@ -350,7 +369,7 @@ window.HandMotionJuego = (() => {
     setTimeout(() => capa.remove(), final ? 3000 : 1600);
 
     // Al completar las 5, el sonido de acierto suena 3 veces como una melodía.
-    if (final) {
+    if (final && !ejercicioActual?.modoMinijuego) {
       [250, 500].forEach((ms) => setTimeout(() => window.HandMotionAudio?.acierto(), ms));
     }
   }
