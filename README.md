@@ -50,47 +50,73 @@ Para detener el servidor, pulsa `Ctrl + C` en la terminal.
 
 ## 5. Estructura del proyecto
 
+## 5. Estructura del proyecto
+
 ```text
 hand-motion/
-├── README.md
-├── requirements.txt
-├── .gitignore
+├── backend/
+│   ├── camera/
+│   │   ├── __init__.py
+│   │   └── capture.py
+│   ├── data/
+│   │   ├── .gitkeep
+│   │   └── sesiones.db
+│   ├── ejerciciosMano/
+│   │   ├── __init__.py
+│   │   ├── base_ejercicio.py
+│   │   ├── gesto01.py
+│   │   ├── gesto02.py
+│   │   ├── gesto03.py
+│   │   ├── gesto04.py
+│   │   ├── gesto05.py
+│   │   ├── gesto06.py
+│   │   ├── gesto07.py
+│   │   └── gesto08.py
+│   ├── game/
+│   ├── storage/
+│   │   ├── __init__.py
+│   │   └── base_datos.py
+│   ├── vision/
+│   │   ├── __init__.py
+│   │   ├── angles.py
+│   │   ├── hand_tracker.py
+│   │   └── smoothing.py
+│   ├── __init__.py
+│   └── app.py
 ├── docs/
 │   ├── arquitectura.md
 │   ├── instalacion.md
 │   └── pruebas.md
-├── backend/
-│   ├── app.py
-│   ├── camera/
-│   │   └── capture.py
-│   ├── vision/
-│   │   ├── hand_tracker.py
-│   │   ├── angles.py
-│   │   └── smoothing.py
-│   ├── ejerciciosMano/
-│   │   ├── base_ejercicio.py
-│   │   ├── gesto01.py ... gesto08.py
-│   ├── game/
-│   │   ├── puntuacion.py
-│   │   ├── niveles.py
-│   │   └── gestor_sesion.py
-│   └── storage/
-│       └── base_datos.py
 ├── frontend/
-│   ├── index.html
-│   ├── css/estilos.css
+│   ├── assets/
+│   │   ├── images/
+│   │   ├── music/
+│   │   └── sounds/
+│   ├── css/
+│   │   ├── colores.css
+│   │   ├── estilos.css
+│   │   └── ninos.css
 │   ├── js/
 │   │   ├── app.js
-│   │   ├── juego.js
 │   │   ├── audio.js
-│   │   └── progreso.js
-│   └── assets/
-│       ├── images/
-│       ├── music/
-│       └── sounds/
-└── tests/
-    ├── test_angulos.py
-    └── test_puntuacion.py
+│   │   ├── juego.js
+│   │   ├── progreso.js
+│   │   └── videojuegos.js
+│   └── index.html
+├── tests/
+│   ├── test_angulos.py
+│   ├── test_gesto02.py
+│   ├── test_gesto03.py
+│   ├── test_gesto04.py
+│   ├── test_gesto05.py
+│   ├── test_gesto06.py
+│   ├── test_gesto07.py
+│   ├── test_gesto08.py
+│   └── test_puntuacion.py
+├── .gitignore
+├── memory.md
+├── README.md
+└── requirements.txt
 ```
 
 ## 6. Contrato común de los ejercicios
